@@ -1,77 +1,40 @@
-# Sunglasses frontend prototype — working name Daynera
+# Daynera frontend brief — current design contract
 
-## Scope and source
-Based on the 17-page Pure Vision Sunglasses Launch Proposal supplied on 1 December 2026. Daynera is provisional. This is a frontend design prototype for an Indian sunglasses storefront, supported by Pure Vision's physical shop. Do not publish it as a live store or accept orders.
+Updated 1 December 2026 following the user’s new visual direction. This replaces the earlier quiet beige, split-hero direction and the earlier homepage-only scope.
 
-PDF mapping: page 1 = sunlit product photography and deep green; page 7 = illustrative tint comparison; page 8 = large hero/product focus; page 9 = cart drawer; page 10 = checkout composition; page 11 = consistent catalogue grid. Pages 2–6 inform catalogue, fit, evidence and support content. Pages 12–17 are internal business planning and must not appear on the public storefront.
+## Objective
+
+A colourful sunglasses storefront prototype for Daynera, the provisional brand by Pure Vision. Use the user’s MATARÓ screenshot for spacing/composition and the current Lenskart website for navigation, catalogue, guidance and store-discovery patterns. Do not replicate Lenskart’s branding, photos, copy, statistics or service promises.
 
 ## Visual direction
-Warm editorial product photography, quiet typography, clean shopping controls. Translate the jewellery references into sunglasses, not a jewellery store copy. Avoid their tiny text, crowded bottom selector and desktop-only composition. Use purposeful, polished animation: staggered hero entrances, scroll reveals, image hover feedback, tint transitions and animated dialogs/drawers. Motion for React is permitted following the user’s updated direction. Respect reduced motion and normal scrolling; avoid autoplay sliders and video backgrounds.
 
-Suggested CSS tokens: background #F6F3EC; surface #FFFFFF; text #1D2420; primary #214B3B; accent #B38B5A; border #DDD9D0. Accent is decorative, not small text. Use one system sans-serif family initially; wordmark can use wider letter spacing. Body >=16px; visible focus styles; verify text contrast. Content maximum width 1280px; horizontal gutters mobile 16px, tablet 24px, laptop 40px. Use an 8px spacing rhythm. Avoid fixed-height text containers.
+Compact sticky navigation with a central wordmark; full-width colour campaign photograph and lower-left overlay copy; closely spaced collection tiles; white shopping surfaces; cobalt, coral, lavender and fresh green accents. Desktop outer inset 8px, 72px navigation, 48px content gutters and 44–64px section spacing. Mobile edges are full bleed, navigation 64px and gutters 20–24px. Photography is campaign mood imagery, not catalogue stock.
 
-## Naming and content
-One src/config/brand.ts owns name, support attribution, contact details and shop address. Use name='Daynera', provisional=true and attribution='By Pure Vision'. The legal relationship and final trading name remain unconfirmed. Keep placeholder status in the prototype notice/documentation; avoid putting development language into marketing headlines. No permanent logo design yet. Never invent testimonials, star ratings, sales counts, UV protection, polarization, certifications, delivery promises, return terms or a shop address. Missing business facts are visibly marked in the prototype and must be confirmed before launch.
+Use Motion for the hero, scroll entrances and interaction feedback, CSS for simple transitions. Respect reduced motion and normal scrolling. No scroll locking beyond open dialogs, autoplay carousels or unnecessary 3D.
 
-## Homepage order
-1. Small prototype notice: 'Design preview · Sample products and prices'. Sticky header: wordmark, Shop, Lens guide, Visit Pure Vision, bag count. Mobile: menu, wordmark, bag; drawer menu duplicates destinations.
-2. Single hero: 'Made for your everyday light.' One strong sunglasses photograph. Primary 'Explore sunglasses'; secondary 'Find your fit'. Desktop image/text split 60/40; mobile image first, then readable text and buttons. No carousel or full-screen scroll lock.
-3. Opening collection: Everyday, Polarized, Signature. Three image-led links on desktop, stacked compact tiles on mobile. Polarized is a proposed category; do not assign sample products a verified claim. Hide the category from live use until evidence exists.
-4. Featured frames: four cards, with model, price, colour swatches and fit. Four desktop columns; two mobile columns; one column if an accessibility/font-size setting requires it. No 'bestseller' claims. View product is the default card action.
-5. Tint comparison: same landscape in unfiltered/smoke-grey/amber-brown states. Three panels desktop; labelled tabs mobile. Always show 'Simulated tint preview. Actual lens appearance may vary. This does not demonstrate UV protection or polarization.' Tint controls affect this illustration only and never imply a purchase selection.
-6. Fit guidance: narrow/regular/wide explanation and frame/lens/bridge/temple measurement illustration. Link to complete guide. No unverified universal millimetre cutoffs; product fit labels are sample data.
-7. Pure Vision support: shop support, try-on/pickup as proposed services. Render missing shop details as pending. WhatsApp/map links activate only when configured. No fabricated destination.
-8. Footer: shop, fit/lens information, contact and policy destinations. Policies are pending confirmation, not generated legal promises. No newsletter form unless it actually stores consent and submissions in a later phase.
+## Scope implemented
 
-## Routes and behaviour (staged)
-Stage 1: homepage, mobile navigation, homepage collection/filter selection, tint tabs, accessible fit-guide dialog, sample product quick-view, functional bag drawer. Do not add dead buttons to imitate future pages. Header Shop and collection tiles reveal/filter an in-page sample collection. Footer pending policies open a short 'Policy details awaiting shop confirmation' dialog. Shop details remain informational until supplied.
-Stage 2: /shop catalogue; /product/:slug; /fit-guide; /visit; /checkout demo; support/policy pages as approved. Replace temporary homepage quick-view with product routes. Configure route fallback for direct links when eventually hosting.
+Home; shop search/filter/sort; collection directory; product variant pages; wishlist; persistent stock-aware demo bag; demo checkout; store details; fit, tint, buying and care guides; story; FAQ/contact; legal/policy-status pages; honest account/tracking status pages. The complete route/navigation and Lenskart-inspired coverage map is `docs/SITE_MAP.md`.
 
-Catalogue: default eight demo variants across three shapes; represent each colour variant consistently. Filters shape, fit, price and verified lens type; sort price/newest with deterministic sample dates. Mobile filters in a labelled drawer with Apply/Clear and result count. Include a no-results state.
-Product: gallery of front/side/temple/on-face images when available; exact variant, price, measurements, availability, included items and evidence-qualified lens information. Desktop two columns; mobile gallery before details, optional sticky purchase bar that does not cover content. Disable add when unavailable. Variant changes update images, price and stock.
-Bag: item identity includes SKU/variant, quantity and unit price; merge identical variants only; enforce stock; quantity/remove recalculate subtotal. Handle empty bag. Right drawer desktop, full-width mobile sheet. Label totals as demo prices. Shipping stays 'Calculated at checkout' until known. Use integer paise for arithmetic; format INR with Intl.NumberFormat('en-IN'). Persist only bag item identifiers/quantities in localStorage, validated against catalogue on load. Never persist checkout personal information.
-Demo checkout: delivery or pickup selector; contact/address validation; order summary on both sizes; no real PIN-code serviceability claim. Do not pretend a six-digit format check means delivery is available. Taxes, shipping, discounts and policies remain pending until configured. Button 'Complete demo order' clearly creates a local demo confirmation; no payment provider, live order, email or API request.
+All page links have destinations. Unconnected backend services must be described accurately rather than imitated. Eyeglasses, contact lenses, special powers, home eye tests, virtual try-on, reviews, memberships and appointment services require separately confirmed inventory, evidence or integrations. No fictional locations, services or testimonials.
 
-## Technical implementation
-React + TypeScript + Vite; ordinary CSS with tokens; React state/context; add a router only in Stage 2. No backend, database, authentication, payment SDK or AI SDK. Motion for React is approved for animation; use CSS for simple transitions. The Gemini API key belongs to the developer's OpenCode provider connection, never to frontend source, .env VITE_* variables, browser bundles or Git.
+## Business information
 
-Suggested files: src/config/brand.ts; src/data/products.ts; src/components/Header.tsx, Hero.tsx, ProductCard.tsx, TintComparison.tsx, FitGuide.tsx, StoreSupport.tsx, CartDrawer.tsx; src/context/CartContext.tsx; src/styles/tokens.css, global.css; add pages in Stage 2.
+`src/config/brand.ts` is the single edit point for the name, attribution and store information. The user explicitly requested blank values that they can insert later. Keep unknown details empty; render pending states. Enable call/email/WhatsApp/directions only for valid configured destinations. Add only services confirmed by the shop. Instructions are in `docs/STORE_SETUP.md`.
 
-Use local licensed assets in public/images. Sample generated campaign imagery may set mood; product photos must match actual stock before launch. Missing assets get a graceful neutral placeholder, never unrelated external photos. Set image dimensions; responsive sizes; lazy-load below fold; meaningful alt text; keep hero eager. Aim for hero <=350KB and cards <=120KB as initial budgets, adjusting for visible quality. Use CSS rather than generating separate tinted landscape files.
+Never invent UV protection, polarization, certifications, exact dimensions, sales counts, shipping times, free shipping, return periods, warranty terms or a legal relationship. All current products, prices, stock and fit labels are visibly sample data. Replace illustrations with the actual variant’s photography before launch.
 
-## Responsive/accessibility acceptance
-Review 360, 390, 768, 1366 and 1440px widths, plus 200% zoom. No horizontal overflow, clipped controls, distorted product images or overlapping sticky elements. Navigation and all dialogs work by keyboard. Drawers/dialogs have labelled close controls, Escape close, focus trap, focus restoration and background scroll locking. Touch controls target >=44px. Respect prefers-reduced-motion. Swatches have names and selected-state text, not colour alone. Changes to bag count and filter results are announced accessibly. Preview delivery fields on a narrow viewport with the keyboard open.
+## Technical contract
 
-## Token-efficient working process
-Keep this brief as the single design contract. Attach only the hero reference, tint reference and catalogue/cart reference when the model supports images; do not resend the full proposal in every prompt. Use a low-cost tool-capable model available in the account; escalate only after a specific unresolved implementation failure. Limit responses to files changed, checks run and blockers. Do not print full files or generate repeated plans. Inspect only relevant source files; exclude build output, dependencies and lockfiles from casual reading, but allow reading them for dependency failures. One bounded task per prompt. Run npm run build after a coherent stage; repeat after relevant changes. Review one desktop and one mobile screenshot before requesting layout revisions. Git commit working stages for rollback.
+React, TypeScript, Vite and Motion. No backend, payment provider, authentication, analytics or AI SDK. Hash routing supports direct links/refresh on a static host. A production launch needs a later routing/hosting/backend decision. Keep source in the private GitHub repository; use feature branches and pull requests. No public deployment or live commerce in this task.
 
-## Initial OpenCode prompt
-Read Daynera_Frontend_Brief.md once. Implement Stage 1 only in this existing Vite React TypeScript project. Keep Daynera configurable and provisional. Follow the visual tokens, homepage section order, responsive behaviour and asset rules. Use local demo product data with visibly sample prices and no unsupported lens claims. Implement working mobile navigation, in-page collection filtering, tint tabs, fit/product dialogs and bag quantity/removal/subtotal/persistence. Use semantic HTML, accessible focus handling and plain CSS. Do not add backend, auth, payments, AI calls, 3D, autoplay or extra packages without a concrete need. No unrelated rewrites. Run npm run build. Check the listed viewport widths if browser tooling is available; otherwise report visual QA as pending. Reply with changed files, check results and blockers only.
+Bag identity is SKU/variant; merge identical variants, cap at demo stock, remove zero quantities, calculate in integer paise and format INR. Restore browser storage defensively against stale/invalid data. Persist only bag IDs/quantities and wishlist IDs; never persist or submit checkout personal information. Form fields use native validation; PIN validation is not serviceability. Demo completion must state that no real order/payment/reservation was made.
 
-## Revision prompt
-Change only [component/section] to fix [specific observed problem] at [viewport]. Desired result: [measurable behaviour]. Keep the rest of the approved design unchanged. Read only necessary files, apply the smallest coherent edit and run the relevant check. Reply briefly.
+Use labelled controls, visible focus, native dialog focus containment/Escape/focus restoration, background scroll locking only while a modal is open, route focus management and status announcements. Preserve normal scrolling. Check desktop, narrow layouts, 200% zoom and key user flows. Run cart unit tests and the production build; document visual verification limits.
 
-## Stage 2 prompt
-Read the brief and current components. Add the Stage 2 routes, reusing the approved design and product/bag data. Implement filters, product variants and demo checkout as specified. No real payments or external order submission. Preserve Stage 1 functionality. Run build and check the shopping flow, empty bag, sold-out variant, invalid form and narrow viewport. Report checks and blockers without printing source.
+## Assets and maintenance
 
-## Local setup (Windows PowerShell; run commands separately)
-node --version
-npm --version
-npm create vite@latest daynera-preview -- --template react-ts
-cd daynera-preview
-npm install
-npm run dev
+Local assets in `public/images`; provenance and launch-use limitations in `docs/ASSETS.md`. No external image requests during browsing. Change brand/store information in config, variants in `src/data/products.ts`, campaigns in `src/pages/Home.tsx` and approved content in the relevant pages. Never commit keys, `.env` secrets, dependencies or build output.
 
-Keep the Vite process in one terminal; open the displayed localhost URL. In another terminal, enter this project folder and run opencode. Use /connect to choose the Google/Gemini Developer API provider and enter the AI Studio key; do not choose Vertex or Antigravity for this workflow. Use /models to choose a model actually available to the connected account. Place this brief in the project root before issuing the initial prompt. If the installed OpenCode version uses different labels, follow its provider menu rather than copying a guessed model ID.
-
-## Official references checked 1 December 2026
-https://opencode.ai/docs/providers/
-https://vite.dev/guide/
-https://aistudio.google.com/docs/api-key
-https://aistudio.google.com/docs/google-ai-plans
-https://ai.google.dev/gemini-api/docs/pricing
-
-API usage in an external tool has its own quotas/billing; do not assume Gemini app subscriptions automatically cover it. Check AI Studio's project tier, eligible credits, model pricing and usage/spend controls before paid work. A small task may still consume substantial input through agent tool results and repeated context. No fixed token or rupee estimate is guaranteed for this build.
-
-## First feature branch scope
-The initial homepage foundation includes hero entrances, shape collections and filters, frame quick-view, tint illustration, fit guide, mobile navigation and pending-policy dialogs. Product artwork is illustrative. Bag functionality and remaining Stage 1 acceptance work are follow-up tasks; do not treat this foundation as the complete Stage 1. No public deployment or live commerce is included.
+## Latest user preference
+Product images are placeholders and will be replaced later. Do not spend further time polishing them; prioritise layout, navigation, store configuration and the working frontend flows.
