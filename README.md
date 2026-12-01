@@ -1,27 +1,51 @@
 # Daynera by Pure Vision
 
-Private frontend prototype for the Daynera sunglasses storefront. Daynera is a provisional name. Sample products and prices only; this project does not accept orders or payments.
+Private React + TypeScript + Vite eyewear design prototype. Colourful campaign photography, compact navigation, responsive layouts and purposeful Motion animations. Daynera remains a provisional name.
 
-## Development
+## Run locally
 
-Requires Node.js 22.12+ and npm.
+Requires Node.js 22.12+ and npm (CI uses Node 24).
 
 ```sh
+git clone -b feature/daynera-homepage https://github.com/Haresh-Selvakumar/purevision.git
+cd purevision
 npm ci
 npm run dev
 ```
 
+Open the local URL printed by Vite. The feature work is in pull request #1 until reviewed and merged.
+
 ```sh
+npm test
 npm run build
 npm run preview
 ```
 
+## Included
+
+- Full-width colour campaign hero, tighter spacing, central wordmark, desktop shop menu and mobile navigation.
+- Search, collection/shape/fit/price filters, sorting and zero-result states.
+- Eight sample colour variants, product pages, colour selection, sold-out states, wishlist.
+- Persistent demo bag with stock limits, quantities, removal and integer-paise totals.
+- Demo checkout with native contact/address validation and a local confirmation. No real order or payment is created; contact details are not persisted or sent.
+- Store page ready for address, hours, call, WhatsApp, email and verified Google Maps links.
+- Fit, lens/tint, buying and care guides; story, help/FAQ, contact, privacy/terms and policy-status pages.
+- Honest account and tracking status pages. Backend accounts, live tracking, appointments and payments are not connected.
+
+**Add your shop details in [`src/config/brand.ts`](src/config/brand.ts).** Follow [`docs/STORE_SETUP.md`](docs/STORE_SETUP.md).
+
+See [`docs/SITE_MAP.md`](docs/SITE_MAP.md) for all routes, menus, customer journeys and the Lenskart-inspired feature map. See [`docs/ASSETS.md`](docs/ASSETS.md) for image provenance.
+
+## Routes
+
+Hash routes (`#/shop`, `#/stores`, etc.) work after reload on a static host without a server fallback. This is a prototype routing choice; production SEO routes and server-backed commerce need a later hosting/backend implementation. No deployment has been configured.
+
 ## Team workflow
 
-Clone this repository with your own GitHub account. Create a branch for each task, push it, and open a pull request into `main`. Review changes before merging. Assign work by component to reduce conflicts. Invite teammates from repository Settings → Collaborators; no shared credentials are needed.
+Invite teammates from repository Settings → Collaborators, using individual GitHub accounts. Create a branch per task, push it and open a pull request into `main`. Another teammate should review before merging. Split work by components/pages to reduce conflicts. The build workflow runs unit tests and the production build on pull requests and pushes to main.
 
-Commit the lockfile. Never commit API keys, `.env` files, dependencies or build output. Use `.env.example` only for documented, non-secret placeholder values.
+Commit the lockfile. Never commit keys, `.env` secrets, `node_modules` or build output. API keys for external coding tools belong in those tools, never in the frontend.
 
-## Initial implementation
+## Launch readiness
 
-The first feature branch contains an animated homepage foundation, shape filters, sample frame details and fit guidance. Shopping bag and checkout remain later tasks. Product artwork is explicitly illustrative and must be replaced with matching stock photography before launch.
+All stock, prices, fit labels and frames are sample data. Campaign imagery is illustrative; use matching stock photos before launch. Exact measurements, lens specifications, services, business identity and shop policies await confirmation. The prototype is not a live store and must not accept orders until those details and the required backend integrations are ready.
