@@ -25,3 +25,4 @@ Commit the lockfile. Never commit API keys, `.env` files, dependencies or build 
 ## Initial implementation
 
 The first feature branch contains an animated homepage foundation, shape filters, sample frame details and fit guidance. Shopping bag and checkout remain later tasks. Product artwork is explicitly illustrative and must be replaced with matching stock photography before launch.
+
