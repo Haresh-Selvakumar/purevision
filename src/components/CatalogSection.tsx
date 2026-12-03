@@ -5,8 +5,7 @@ import {
   Heart,
   PackagePlus,
   Scale,
-  Search,
-  Star
+  Search
 } from 'lucide-react';
 import { EYEWEAR_CATALOG } from '../data/catalog';
 import {
@@ -94,13 +93,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       <div className="container">
         <div className="scroll-reveal" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem' }}>
           <div>
-            <span className="eyebrow">Architectural Eyewear Collection</span>
-            <h2 className="section-title" style={{ marginBlockStart: '0.4rem' }}>
-              Curated Frames by DAYNERA
-            </h2>
-            <p className="section-lead" style={{ marginBlockStart: '0.5rem' }}>
-              Hand-finished Italian acetates, aerospace beta-titanium, and blue-light optics calibrated by Pure Vision.
-            </p>
+            <h2 className="section-title">The frame collection</h2>
           </div>
 
           {compareIds.length > 0 && (
@@ -165,7 +158,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 aria-hidden="true"
               />
               <input
-                type="search"
+                id="frame-search" type="search"
                 className="field-input"
                 aria-label="Search frames"
                 placeholder="Search frames, titanium..."
@@ -228,31 +221,8 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 <article
                   key={frame.id}
                   className="frame-card scroll-reveal"
-                  onPointerMove={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-                  }}
                 >
                   <div className="frame-preview">
-                    {frame.badge && (
-                      <span
-                        style={{
-                          position: 'absolute',
-                          insetBlockStart: '0.75rem',
-                          insetInlineStart: '0.75rem',
-                          padding: '0.24rem 0.65rem',
-                          borderRadius: '999px',
-                          background: 'var(--pv-jade)',
-                          color: 'var(--pv-pearl)',
-                          fontSize: '0.72rem',
-                          fontWeight: 700
-                        }}
-                      >
-                        {frame.badge}
-                      </span>
-                    )}
-
                     <div style={{ position: 'absolute', insetBlockStart: '0.65rem', insetInlineEnd: '0.65rem', display: 'flex', gap: '0.35rem' }}>
                       <button
                         type="button"
@@ -303,13 +273,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                         </h3>
                       </div>
 
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', fontSize: '0.8rem', fontWeight: 700 }}>
-                        <Star size={14} fill="#c59b5f" color="#c59b5f" aria-hidden="true" />
-                        <span>{frame.rating}</span>
-                      </div>
                     </div>
-
-                    <p style={{ fontSize: '0.84rem', color: 'var(--pv-slate-ink)' }}>{frame.tagline}</p>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                       <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
@@ -341,9 +305,6 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       </strong>
                       <span className="font-mono" style={{ fontSize: '0.82rem', color: 'var(--pv-slate-ink)', textDecoration: 'line-through' }}>
                         ₹{frame.originalPriceInr.toLocaleString('en-IN')}
-                      </span>
-                      <span style={{ fontSize: '0.74rem', color: 'var(--pv-jade)', fontWeight: 600 }}>
-                        Gold BOGO Eligible
                       </span>
                     </div>
 

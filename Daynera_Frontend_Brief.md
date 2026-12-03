@@ -4,7 +4,9 @@ Updated 3 December 2026. Supersedes the earlier homepage-only and hash-routed br
 
 ## Direction and scope
 
-Preserve the uploaded architectural eyewear direction: jade/ivory/brass palette, display typography, 3D hero, collection catalogue, dark try-on studio, optical-services hub and store story. Do not revert it to the previous campaign homepage or introduce the removed routing/components. Product photography can be replaced later; prioritise working interactions and accurate status.
+Lead with a monochrome campaign film, a large serif Daynera wordmark and readable sans-serif controls. The frame collection follows the hero, then the 3D studio, services and store story. Keep product illustrations replaceable.
+
+To replace a campaign look, update its MP4 and WebP poster in `public/films`. Frame assignments are in `src/components/CampaignHero.tsx`. Temporary editorial footage comes from [RDNE Stock project](https://www.pexels.com/video/a-man-wearing-sunglasses-7148230/) and [Ron Lach](https://www.pexels.com/video/a-model-wearing-sunglasses-in-a-dark-room-9759850/). The catalogue and studio show the selected sample finish.
 
 The prototype includes eyeglasses, sunglasses, computer/blue-cut, reading and kids categories. This UI scope does not authorise real inventory, medical services or commercial offers. The business must approve the launch range and operations.
 

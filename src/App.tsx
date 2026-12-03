@@ -1,17 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowRight,
-  CalendarCheck,
-  Cuboid,
-  Eye,
-  Glasses,
   Heart,
   Menu,
-  Pause,
-  Play,
-  Rotate3d,
   ShoppingBag,
-  Sparkles,
   User,
   X
 } from 'lucide-react';
@@ -27,7 +18,7 @@ import {
   PrescriptionData,
   UserAccount
 } from './types/eyewear';
-import { ThreeGlassesCanvas } from './components/ThreeGlassesCanvas';
+import { CampaignHero } from './components/CampaignHero';
 import { VirtualTryOnStudio } from './components/VirtualTryOnStudio';
 import { CatalogSection } from './components/CatalogSection';
 import { DigitalServicesHub } from './components/DigitalServicesHub';
@@ -37,24 +28,11 @@ import { CompareModal } from './components/CompareModal';
 import { CartDrawerDialog } from './components/CartDrawerDialog';
 import { AuthPortalModal } from './components/AuthPortalModal';
 
-const TICKER_ITEMS = [
-  'DAYNERA BY PURE VISION — 5, Bazaar Main Rd, Madipakkam, Chennai 600091',
-  `Store Hours: ${PURE_VISION_STORE.hoursSummary} • Call ${PURE_VISION_STORE.phoneDisplay}`,
-  'Live 3D & Camera AR Virtual Try-On Now Live',
-  'Home Eye Check-up by Certified Pure Vision Optometrists',
-  'Pure Vision Gold: Buy 1 Get 1 Free • 3-Frame Try @ Home Box'
-];
-
 export function App() {
-  const [heroFrame, setHeroFrame] = useState<EyewearFrame>(EYEWEAR_CATALOG[0]);
-  const [heroColorway, setHeroColorway] = useState<FrameColorway>(EYEWEAR_CATALOG[0].colorways[0]);
-  const [heroFolded, setHeroFolded] = useState(false);
-
   const [studioFrame, setStudioFrame] = useState<EyewearFrame>(EYEWEAR_CATALOG[0]);
   const [studioColorway, setStudioColorway] = useState<FrameColorway>(EYEWEAR_CATALOG[0].colorways[0]);
   const [studioTint, setStudioTint] = useState<LensTintId>(EYEWEAR_CATALOG[0].colorways[0].defaultTint);
 
-  const [tickerPlaying, setTickerPlaying] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -255,42 +233,15 @@ export function App() {
   return (
     <div>
       <aside className="prototype-notice" aria-label="Prototype status">
-        <strong>Interactive design preview.</strong> Products, prices, accounts, bookings and orders are demonstrations.
-        No payment or service request is submitted. Use sample details only; do not enter real passwords or prescriptions.
+        <strong>Preview store.</strong> Use sample details only. Orders and bookings are demos.
       </aside>
       {/* Top Champagne Brass Scroll Progress Hairline */}
       <div id="scroll-progress" className="scroll-progress-bar" aria-hidden="true" />
-
-      {/* Accessible Announcement Ticker with Pause Control (WCAG 2.2.2) */}
-      <div className="ticker-bar" aria-label="Store announcements">
-        <div className="ticker-viewport">
-          <div className={`ticker-track ${tickerPlaying ? 'is-playing' : ''}`}>
-            {[...TICKER_ITEMS, ...TICKER_ITEMS].map((text, idx) => (
-              <span key={idx} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem' }}>
-                <Sparkles size={12} color="#d4af7a" aria-hidden="true" />
-                {text}
-              </span>
-            ))}
-          </div>
-        </div>
-        <button
-          type="button"
-          className="ticker-pause-btn"
-          aria-label={tickerPlaying ? 'Pause announcement ticker' : 'Play announcement ticker'}
-          onClick={() => setTickerPlaying((p) => !p)}
-        >
-          {tickerPlaying ? <Pause size={11} aria-hidden="true" /> : <Play size={11} aria-hidden="true" />}
-          {tickerPlaying ? 'Pause' : 'Play'}
-        </button>
-      </div>
 
       {/* Sticky Glass Navigation */}
       <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
         <div className="container header-inner">
           <a href="#top" className="brand-mark">
-            <span className="brand-emblem" aria-hidden="true">
-              <Glasses size={21} />
-            </span>
             <span className="brand-text">
               <span className="brand-title">DAYNERA</span>
               <span className="brand-sub">BY PURE VISION</span>
@@ -313,26 +264,12 @@ export function App() {
           </nav>
 
           <div className="header-actions">
-            <button
-              type="button"
-              className={currentUser ? 'btn btn-primary' : 'btn btn-outline'}
-              style={{ minBlockSize: '2.45rem', paddingInline: '0.95rem', fontSize: '0.84rem' }}
-              onClick={() => setAuthOpen(true)}
-            >
-              <User size={15} aria-hidden="true" />
-              <span className="hide-xs">{currentUser ? currentUser.name.split(' ')[0] : 'Sign In'}</span>
+            <button type="button" className="header-text" aria-label="Search frames" onClick={() => {
+              document.getElementById('frame-search')?.focus();
+            }}>Search</button>
+            <button type="button" className="header-text member-link" aria-label="Open member account" onClick={() => setAuthOpen(true)}>
+              <User size={17} aria-hidden="true" />
             </button>
-
-            <button
-              type="button"
-              className="btn btn-outline"
-              style={{ minBlockSize: '2.45rem', paddingInline: '0.95rem', fontSize: '0.84rem' }}
-              onClick={() => scrollToSection('digital-services')}
-            >
-              <CalendarCheck size={15} aria-hidden="true" />
-              <span className="hide-xs">Book Eye Test</span>
-            </button>
-
             <button
               type="button"
               className="icon-btn"
@@ -404,169 +341,7 @@ export function App() {
       </header>
 
       <main id="top">
-        {/* Editorial Hero with Live 3D Rotating Spectacles */}
-        <section className="hero-section">
-          <div className="container hero-grid">
-            <div className="hero-stagger">
-              <span className="eyebrow">
-                <Sparkles size={15} aria-hidden="true" />
-                Pure Vision Optical Atelier • Est. Flagship Digital Store
-              </span>
-              <h1 className="hero-headline" style={{ marginBlockStart: '0.75rem' }}>
-                Precision Vision. <em>Sculpted</em> in 3D.
-              </h1>
-              <p className="section-lead" style={{ marginBlockStart: '1.1rem' }}>
-                Discover <strong>DAYNERA BY PURE VISION</strong> — architectural frames crafted in Japanese titanium and
-                Italian acetate, paired with real-time 3D Virtual Try-On, digital lens fitting, and doorstep Pure
-                Vision optometrist visits.
-              </p>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginBlockStart: '1.65rem' }}>
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => scrollToSection('try-on-studio')}
-                >
-                  <Cuboid size={17} aria-hidden="true" />
-                  Launch 3D Try-On Studio
-                  <ArrowRight size={16} aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  onClick={() => scrollToSection('collection')}
-                >
-                  Explore Collection
-                </button>
-              </div>
-
-              <div className="hero-stats-grid">
-                <div className="stat-pill">
-                  <div className="font-mono" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--pv-jade)' }}>
-                    360° AR
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--pv-slate-ink)' }}>
-                    Bust, Webcam &amp; Photo Try-On
-                  </div>
-                </div>
-                <div className="stat-pill">
-                  <div className="font-mono" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--pv-jade)' }}>
-                    3 Pairs
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--pv-slate-ink)' }}>
-                    Free 5-Day Home Trial Box
-                  </div>
-                </div>
-                <div className="stat-pill">
-                  <div className="font-mono" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--pv-jade)' }}>
-                    ₹99
-                  </div>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--pv-slate-ink)' }}>
-                    Doorstep Eye Test (Refundable)
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive 3D Hero Stage */}
-            <div className="hero-stage studio-dark">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBlockEnd: '0.75rem', gap: '0.5rem' }}>
-                <div>
-                  <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--pv-brass-light)', letterSpacing: '0.1em' }}>
-                    INTERACTIVE 3D SHOWCASE • DRAG TO ORBIT
-                  </div>
-                  <div className="font-display" style={{ fontSize: '1.45rem', lineHeight: 1.1 }}>
-                    {heroFrame.name} — {heroColorway.name}
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  className="btn btn-outline"
-                  style={{ minBlockSize: '2.1rem', paddingInline: '0.8rem', fontSize: '0.78rem' }}
-                  onClick={() => setHeroFolded((f) => !f)}
-                >
-                  <Rotate3d size={14} aria-hidden="true" />
-                  {heroFolded ? 'Unfold' : 'Fold Temples'}
-                </button>
-              </div>
-
-              <div className="hero-canvas-wrap">
-                <ThreeGlassesCanvas
-                  frame={heroFrame}
-                  colorway={heroColorway}
-                  tintId={heroColorway.defaultTint}
-                  foldProgress={heroFolded ? 0.92 : 0}
-                  autoRotate
-                  className="w-full h-full"
-                />
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.85rem',
-                  marginBlockStart: '0.9rem'
-                }}
-              >
-                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
-                  {EYEWEAR_CATALOG.slice(0, 4).map((f) => (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => {
-                        setHeroFrame(f);
-                        setHeroColorway(f.colorways[0]);
-                      }}
-                      style={{
-                        padding: '0.32rem 0.72rem',
-                        borderRadius: '999px',
-                        border:
-                          heroFrame.id === f.id
-                            ? '1px solid var(--pv-brass-light)'
-                            : '1px solid var(--studio-border)',
-                        background: heroFrame.id === f.id ? 'var(--pv-brass-light)' : 'transparent',
-                        color: heroFrame.id === f.id ? '#111615' : 'var(--studio-ink)',
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
-                        cursor: 'pointer'
-                      }}
-                    >
-                      {f.name}
-                    </button>
-                  ))}
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  {heroFrame.colorways.map((cw) => (
-                    <button
-                      key={cw.id}
-                      type="button"
-                      className="swatch-btn"
-                      aria-label={`Preview ${heroFrame.name} in ${cw.name}`}
-                      aria-pressed={cw.id === heroColorway.id}
-                      style={{ background: cw.swatchGradient }}
-                      onClick={() => setHeroColorway(cw)}
-                    />
-                  ))}
-                  <button
-                    type="button"
-                    className="btn btn-brass"
-                    style={{ minBlockSize: '2.15rem', paddingInline: '0.9rem', fontSize: '0.78rem', marginInlineStart: '0.35rem' }}
-                    onClick={() => handleSelectStudioFrame(heroFrame, heroColorway, heroColorway.defaultTint)}
-                  >
-                    <Eye size={14} aria-hidden="true" />
-                    Try On Me
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <CampaignHero onTry={handleSelectStudioFrame} />
 
         {/* Curated Catalog */}
         <CatalogSection

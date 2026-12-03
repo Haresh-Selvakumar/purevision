@@ -3,18 +3,18 @@
     color-scheme: light;
 
     /* Core Brand Palette: Pearl Ivory, Deep Optical Jade & Champagne Brass */
-    --pv-ivory: #f7f4ee;
-    --pv-pearl: #fffdf9;
-    --pv-sage-mist: #e9efeb;
-    --pv-obsidian: #111615;
-    --pv-obsidian-soft: #1a2321;
-    --pv-slate-ink: #465350;
-    --pv-jade: #0f4c43;
-    --pv-jade-deep: #09322c;
-    --pv-jade-bright: #1b6b5f;
-    --pv-brass: #b88b4a;
-    --pv-brass-light: #d4af7a;
-    --pv-brass-glow: #e7cca0;
+    --pv-ivory: #fafafa;
+    --pv-pearl: #fff;
+    --pv-sage-mist: #eee;
+    --pv-obsidian: #111;
+    --pv-obsidian-soft: #202020;
+    --pv-slate-ink: #484848;
+    --pv-jade: #222;
+    --pv-jade-deep: #111;
+    --pv-jade-bright: #444;
+    --pv-brass: #777;
+    --pv-brass-light: #ddd;
+    --pv-brass-glow: #eee;
 
     /* Derived OKLab Tints (never oklch with neutrals) */
     --pv-jade-tint: color-mix(in oklab, var(--pv-jade) 10%, white);
@@ -24,17 +24,17 @@
     --pv-border-strong: color-mix(in oklab, var(--pv-obsidian) 22%, transparent);
 
     /* Studio Dark Surface Tokens */
-    --studio-bg: #0d1413;
-    --studio-card: #151f1d;
-    --studio-card-elevated: #1c2926;
-    --studio-ink: #f4f0e8;
-    --studio-ink-muted: #b2beb9;
-    --studio-border: color-mix(in oklab, #f4f0e8 14%, transparent);
+    --studio-bg: #101010;
+    --studio-card: #191919;
+    --studio-card-elevated: #252525;
+    --studio-ink: #f7f7f7;
+    --studio-ink-muted: #bfbfbf;
+    --studio-border: color-mix(in oklab, #f7f7f7 14%, transparent);
 
     /* Typography */
     --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-mono: var(--font-sans);
 
     /* Elevation & Radii */
     --radius-sm: 0.625rem;
