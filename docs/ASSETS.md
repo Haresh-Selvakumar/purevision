@@ -1,18 +1,19 @@
-# Image sources
+# Asset inventory and production requirements
 
-## campaign-summer.webp
+The replacement does not use the old campaign WebP files. Those files and the old FrameArt component are removed from the active tree; the backup branch retains them.
 
-- Photographer: Markus Kammermann, Unsplash.
-- Source: https://unsplash.com/pt-br/fotografias/poses-da-mulher-com-oculos-de-sol-e-um-envoltorio-da-cabeca-XZNjzjH9oPQ
-- Image: https://images.unsplash.com/photo-1652454107898-eb0050b17f29
-- License reference checked 1 December 2026: https://unsplash.com/license
-- Downloaded locally and compressed to WebP; no third-party image request occurs during browsing.
-- Campaign mood image only. Eyewear in the photograph is not claimed to be Daynera stock or an endorsement of the brand. Obtain appropriate rights clearance or replace with an approved brand campaign before a commercial launch.
+| Asset | Current source | Status |
+| --- | --- | --- |
+| Product artwork | `FrameIllustration.tsx` | Programmatic SVG; not actual stock photography |
+| 3D frames | `three/glassesBuilder.ts` | Procedural shape rigs; not measured per-SKU GLB assets |
+| Studio head | `three/headModel.ts` | Procedural head; face shape/skin tone controls |
+| Sample portrait | `VirtualTryOnStudio.tsx` | Locally generated SVG sample |
+| Camera/photo/snapshots | Browser media/object URLs/canvas | Local preview/export; network and cleanup tests required |
+| Icons | Lucide React, public/icon.svg | Verify licensing/provenance for final commercial use |
+| Fonts | Google Fonts stylesheet in index.html | External font requests; licence/privacy review and self-hosting decision needed |
 
-## campaign-product.webp
+Production 3D requirements: measured geometry per real SKU, consistent units/origin/bridge anchors, calibrated scale, approved materials/tints, compressed assets, versioned manifest/CDN, admin preview/approval/rollback and device budgets. Test camera cropping/mirroring, snapshot composition and object URL cleanup. Do not treat the PD scale slider as a measurement instrument.
 
-Extracted from the user-supplied Pure Vision Sunglasses Launch Proposal, page 1. This is sample campaign artwork provided in the project, not verified stock photography. Confirm permitted commercial use before launch.
+Photo upload creates a browser object URL; no server photo upload endpoint is present. Prescription upload records must not be described as secure document storage. No camera/portrait should enter analytics or session replay.
 
-## FrameArt.tsx
-
-Original SVG illustrations for sample product variants. The illustrations do not establish physical product specifications or lens protection. They are explicitly labelled in the preview.
+Product photography replacement remains deferred during design review by user preference. Real matching product assets and permission checks are mandatory for public selling.

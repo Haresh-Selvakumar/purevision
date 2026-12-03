@@ -1,0 +1,17 @@
+{
+  "name": "DAYNERA BY PURE VISION",
+  "short_name": "DAYNERA",
+  "description": "Luxury Eyewear, 3D Virtual Try-On & Precision Digital Optical Services by Pure Vision.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#0F4C43",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,19 +1,24 @@
-# Validation — 1 December 2026
+# Validation - uploaded baseline, 3 December 2026
 
-## Passed
+## Passed in this session
 
-- `npm test`: 8 bag-domain tests covering invalid persisted data, stale/sold-out IDs, positive integer quantities, duplicate merging, variant identity, stock caps, removal and integer-paise subtotal calculation.
-- `npm run build`: strict TypeScript checking and production Vite build.
-- Desktop browser review: colour hero/header composition; shop menu → Round filter; product navigation; wishlist toggle; bag addition, quantity and subtotal; delivery checkout required-field validation and local demo completion.
-- Store page: honest empty configuration state with no active fake directions/contact destinations.
-- Responsive review through actual 360×800, 390×844 and 768×1024 iframe viewports. No document-width overflow on the two mobile homepage views or the tested 390px catalogue with filters open.
-- Mobile menu → catalogue navigation, filters, zero-search-results message and Clear filters recovery.
-- All 18 distinct footer destinations opened and rendered their page heading without desktop horizontal overflow.
-- Browser zoom at 200%: responsive navigation and no horizontal document overflow.
-- Search returned the Cobalt variant. A subsequent adjustment makes Escape close the dialog before the native search input clears its value.
+- ZIP path traversal check and source inventory: 28 uploaded files.
+- `npm ci --ignore-scripts --no-audit --no-fund`: installed 77 packages using the supplied lockfile.
+- `npm run build`: TypeScript and Vite production build passed for the original upload and again after preview labels were added.
+- Source audit: catalogue/filter/cart/identity/booking/3D implementation reviewed; limitations recorded in CURRENT_STATUS.md.
+- Preview copy: added global demo notice, explicit local demo checkout confirmation and noindex metadata.
 
-## Limits
+## Not verified
 
-This is desktop-browser/iframe layout verification, not physical-device testing. A comprehensive screen-reader audit and reduced-motion-device verification remain pending. The bundler emits non-fatal `use client` directive warnings from Motion in this client-only application. No backend, live payment, real order, appointment, geolocation or actual store contact destination was tested because those are not connected/configured.
+- No unit-test script or test suite exists in this upload; previous cart tests do not apply.
+- Runtime browser, WebGL, camera/photo, responsive, keyboard, screen-reader and physical-device tests remain pending. Local Chromium launch failed because its binary is missing; a browser download was blocked with HTTP 403. No visual acceptance is claimed.
+- Production JS bundle is approximately 895 kB before gzip (about 241 kB gzip); code splitting/lazy-loading 3D remains a performance task.
+- Store contacts/hours, product claims/ratings, offers and operational services are not independently verified.
+- No backend, live identity, payment, real order, appointment or courier integration exists to test.
+- Vercel config is present; live deployment/domain/monitoring are not verified merely by importing it.
 
-Product imagery remains a placeholder by explicit user direction. It is not a blocker for reviewing layout/navigation; matching actual stock imagery is required before launch.
+## Required next verification
+
+Review desktop and 360/390/768px layouts, 200% zoom, search/no-results, variants, compare/shortlists, prescription modal, local cart/demo completion and storage recovery. Test camera permission denial, no WebGL, photo handling, snapshots, tracking fallback and camera shutdown. Perform supported-device/performance/privacy tests before approving 3D try-on. Use only fictitious customer details.
+
+The old VALIDATION.md described a different implementation; its test results are superseded and must not be treated as passing this code.

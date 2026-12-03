@@ -1,7 +1,12 @@
-node_modules/
-dist/
+.vercel
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+.DS_Store
 .env
 .env.*
-!.env.example
-*.local
-.DS_Store
+
+tmp/
+__pycache__/
