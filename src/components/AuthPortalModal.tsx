@@ -246,7 +246,6 @@ export const AuthPortalModal: React.FC<AuthPortalModalProps> = ({
     <dialog
       ref={dialogRef}
       className="pv-dialog"
-      style={{ inlineSize: 'min(620px, calc(100vw - 2rem))' }}
       aria-labelledby="auth-portal-title"
       closedby="any"
       onClose={onClose}

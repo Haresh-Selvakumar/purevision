@@ -91,17 +91,15 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   return (
     <section id="collection" className="catalog-section">
       <div className="container">
-        <div className="scroll-reveal" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem' }}>
+        <div className="catalog-heading">
           <div>
             <h2 className="section-title">The frame collection</h2>
           </div>
 
-          {compareIds.length > 0 && (
-            <button type="button" className="btn btn-brass" onClick={onOpenCompare}>
-              <Scale size={16} aria-hidden="true" />
-              Compare Selected ({compareIds.length}/3)
-            </button>
-          )}
+          <button type="button" className="btn btn-outline" onClick={onOpenCompare} disabled={compareIds.length === 0}>
+            <Scale size={16} aria-hidden="true" />
+            Compare ({compareIds.length}/3)
+          </button>
         </div>
 
         {/* Category Tabs */}
@@ -220,7 +218,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               return (
                 <article
                   key={frame.id}
-                  className="frame-card scroll-reveal"
+                  className="frame-card"
                 >
                   <div className="frame-preview">
                     <div style={{ position: 'absolute', insetBlockStart: '0.65rem', insetInlineEnd: '0.65rem', display: 'flex', gap: '0.35rem' }}>
@@ -263,20 +261,13 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   </div>
 
                   <div className="frame-card-body">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
-                      <div>
-                        <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--pv-jade)' }}>
-                          {frame.collection}
-                        </div>
-                        <h3 className="font-display" style={{ fontSize: '1.55rem', lineHeight: 1.1 }}>
-                          {frame.name}
-                        </h3>
-                      </div>
-
+                    <div className="frame-card-heading">
+                      <div>{frame.collection}</div>
+                      <h3 className="font-display">{frame.name}</h3>
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }}>
+                    <div className="frame-card-options">
+                      <div className="swatch-list" role="group" aria-label={`${frame.name} frame colours`}>
                         {frame.colorways.map((cw) => (
                           <button
                             key={cw.id}
@@ -284,18 +275,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                             className="swatch-btn"
                             aria-label={`${frame.name} in ${cw.name}`}
                             aria-pressed={cw.id === colorway.id}
-                            style={{ background: cw.swatchGradient }}
                             onClick={() =>
                               setSelectedColorways((prev) => ({
                                 ...prev,
                                 [frame.id]: cw.id
                               }))
                             }
-                          />
+                          >
+                            <span className="swatch-dot" style={{ background: cw.swatchGradient }} />
+                          </button>
                         ))}
                       </div>
-                      <span className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--pv-slate-ink)' }}>
-                        {frame.dimensions.sizeLabel} • {frame.weightGrams}g
+                      <span className="font-mono frame-card-fit">
+                        {frame.dimensions.sizeLabel} · {frame.weightGrams} g
                       </span>
                     </div>
 
@@ -308,11 +300,10 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       </span>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.55rem' }}>
+                    <div className="frame-card-actions">
                       <button
                         type="button"
                         className="btn btn-outline"
-                        style={{ minBlockSize: '2.4rem', paddingInline: '0.65rem', fontSize: '0.82rem' }}
                         onClick={() => onTryIn3D(frame, colorway, colorway.defaultTint)}
                       >
                         <Cuboid size={15} aria-hidden="true" />
@@ -321,7 +312,6 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       <button
                         type="button"
                         className="btn btn-primary"
-                        style={{ minBlockSize: '2.4rem', paddingInline: '0.65rem', fontSize: '0.82rem' }}
                         onClick={() => onConfigureLenses(frame, colorway, colorway.defaultTint)}
                       >
                         <Eye size={15} aria-hidden="true" />

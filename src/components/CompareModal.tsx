@@ -33,7 +33,6 @@ export const CompareModal: React.FC<CompareModalProps> = ({
     <dialog
       ref={dialogRef}
       className="pv-dialog"
-      style={{ inlineSize: 'min(920px, calc(100vw - 2rem))' }}
       aria-labelledby="compare-title"
       closedby="any"
       onClose={onClose}

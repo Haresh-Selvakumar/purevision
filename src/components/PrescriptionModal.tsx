@@ -276,34 +276,16 @@ export const PrescriptionModal: React.FC<PrescriptionModalProps> = ({
             <div style={{ fontWeight: 700, fontSize: '0.92rem', marginBlockEnd: '0.55rem' }}>
               2. Lens Coating / Tint Finish ({LENS_TINTS[selectedTint].label})
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+            <div className="swatch-list" role="group" aria-label="Lens coating or tint">
               {Object.values(LENS_TINTS).map((t) => (
                 <button
                   key={t.id}
                   type="button"
+                  className="tint-option"
+                  aria-pressed={t.id === selectedTint}
                   onClick={() => setSelectedTint(t.id)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    padding: '0.4rem 0.75rem',
-                    borderRadius: '999px',
-                    border: t.id === selectedTint ? '2px solid var(--pv-jade)' : '1px solid var(--pv-border-strong)',
-                    background: t.id === selectedTint ? 'var(--pv-jade-tint)' : 'var(--pv-ivory)',
-                    fontSize: '0.8rem',
-                    fontWeight: 600,
-                    cursor: 'pointer'
-                  }}
                 >
-                  <span
-                    style={{
-                      inlineSize: '14px',
-                      blockSize: '14px',
-                      borderRadius: '50%',
-                      background: t.swatch,
-                      border: '1px solid rgba(0,0,0,0.2)'
-                    }}
-                  />
+                  <span className="swatch-dot" style={{ background: t.swatch }} />
                   {t.label}
                 </button>
               ))}

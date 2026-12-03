@@ -427,7 +427,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     ctx.fillStyle = 'rgba(13, 20, 19, 0.72)';
     ctx.fillRect(18, out.height - 54, 340, 36);
     ctx.fillStyle = '#d4af7a';
-    ctx.font = '600 14px "Plus Jakarta Sans", sans-serif';
+    ctx.font = '400 13px Helvetica, Arial, sans-serif';
     ctx.fillText(`DAYNERA BY PURE VISION  •  ${activeFrame.name}`, 30, out.height - 31);
 
     setSnapshotUrl(out.toDataURL('image/png'));
@@ -841,7 +841,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
               <div style={{ fontSize: '0.8rem', fontWeight: 600, marginBlockEnd: '0.5rem' }}>
                 Frame Finish: <span style={{ color: 'var(--pv-brass-light)' }}>{activeColorway.name}</span>
               </div>
-              <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+              <div className="swatch-list" role="group" aria-label="Frame finish">
                 {activeFrame.colorways.map((cw) => (
                   <button
                     key={cw.id}
@@ -849,9 +849,10 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     className="swatch-btn"
                     aria-label={`Select colorway ${cw.name}`}
                     aria-pressed={cw.id === activeColorway.id}
-                    style={{ background: cw.swatchGradient }}
                     onClick={() => onSelectColorway(cw)}
-                  />
+                  >
+                    <span className="swatch-dot" style={{ background: cw.swatchGradient }} />
+                  </button>
                 ))}
               </div>
             </div>
@@ -861,7 +862,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
               <div style={{ fontSize: '0.8rem', fontWeight: 600, marginBlockEnd: '0.5rem' }}>
                 Optical Tint: <span style={{ color: 'var(--pv-brass-light)' }}>{LENS_TINTS[activeTint].label}</span>
               </div>
-              <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+              <div className="swatch-list" role="group" aria-label="Optical tint">
                 {Object.values(LENS_TINTS).map((t) => (
                   <button
                     key={t.id}
@@ -869,9 +870,10 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                     className="swatch-btn"
                     aria-label={`Select lens tint ${t.label}`}
                     aria-pressed={t.id === activeTint}
-                    style={{ background: t.swatch }}
                     onClick={() => onSelectTint(t.id)}
-                  />
+                  >
+                    <span className="swatch-dot" style={{ background: t.swatch }} />
+                  </button>
                 ))}
               </div>
               <p style={{ fontSize: '0.76rem', color: 'var(--studio-ink-muted)', marginBlockStart: '0.45rem' }}>
@@ -921,7 +923,7 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
 
                 <div>
                   <div style={{ fontSize: '0.8rem', fontWeight: 600, marginBlockEnd: '0.45rem' }}>Bust Tone</div>
-                  <div style={{ display: 'flex', gap: '0.55rem' }}>
+                  <div className="swatch-list" role="group" aria-label="Bust tone">
                     {SKIN_TONES.map((st) => (
                       <button
                         key={st.hex}
@@ -929,9 +931,10 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
                         className="swatch-btn"
                         aria-label={`Skin tone ${st.label}`}
                         aria-pressed={skinTone === st.hex}
-                        style={{ backgroundColor: st.hex }}
                         onClick={() => setSkinTone(st.hex)}
-                      />
+                      >
+                        <span className="swatch-dot" style={{ backgroundColor: st.hex }} />
+                      </button>
                     ))}
                   </div>
                 </div>

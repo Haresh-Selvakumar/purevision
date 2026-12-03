@@ -399,7 +399,7 @@ export function App() {
       >
         <div className="container" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '2rem' }}>
           <div>
-            <div className="font-display" style={{ fontSize: '1.85rem', fontWeight: 700, letterSpacing: '0.08em' }}>
+            <div className="brand-title footer-brand">
               DAYNERA
             </div>
             <div style={{ fontSize: '0.72rem', letterSpacing: '0.2em', color: 'var(--pv-brass-light)', fontWeight: 600 }}>
