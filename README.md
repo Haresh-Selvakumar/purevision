@@ -17,7 +17,7 @@ npm run dev
 
 ## Current implementation
 
-React 19, TypeScript, Vite 6, Three.js and Lucide icons; ordinary CSS. Navigation uses in-page anchors, not the previous `#/shop` route system. There is no commerce server, database, payment gateway, verified identity provider or booking integration.
+React 19, TypeScript, Vite 6, Three.js and Lucide icons; ordinary CSS. Navigation uses in-page anchors, not the previous `#/shop` route system. The storefront has no commerce backend, payment gateway or booking integration. The optional eyewear asset backend has separate staff accounts and a database.
 
 - Homepage and procedural 3D frame presentation.
 - Eight illustrative product models with colourways, catalogue search/category/shape filters and sorting.
@@ -46,3 +46,5 @@ Store edit point: `src/data/storeInfo.ts`. Catalogue/lenses: `src/data/catalog.t
 - [Current frontend brief](Daynera_Frontend_Brief.md)
 
 Work on branches and review changes before merging. Commit the lockfile, not dependencies/build output/secrets. Vercel rewrite configuration is included; hosting settings and any automatic deployment must be verified separately. A web manifest alone does not supply offline caching or prove an installable PWA.
+
+[Eyewear asset generation and staff dashboard](docs/EYEWEAR_PIPELINE.md)

@@ -1,0 +1,16 @@
+{
+  "dimensions_mm": {
+    "bridge_width": 21,
+    "frame_width": 132,
+    "lens_height": 38,
+    "lens_width": 50,
+    "temple_length": 140
+  },
+  "frame_colour": "#39251c",
+  "lens_colour": "#99b9af",
+  "lens_opacity": 0.18,
+  "material": "acetate",
+  "name": "Synthetic Aurelia demonstration",
+  "sku": "DYN-AT-101",
+  "synthetic": true
+}
