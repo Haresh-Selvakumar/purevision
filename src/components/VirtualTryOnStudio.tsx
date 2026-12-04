@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { EYEWEAR_CATALOG, LENS_TINTS } from '../data/catalog';
 import { buildGlassesRig, GlassesRig } from '../three/glassesBuilder';
+import { loadPublishedEyewear } from '../three/publishedEyewear';
 import { buildStudioHead, StudioHeadRig } from '../three/headModel';
 import { EyewearFrame, FaceShape, FrameColorway, LensTintId } from '../types/eyewear';
 
@@ -51,6 +52,9 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
   const [skinTone, setSkinTone] = useState(SKIN_TONES[2].hex);
   const [pdMm, setPdMm] = useState(63);
   const [foldProgress, setFoldProgress] = useState(0);
+  const [publishedAsset, setPublishedAsset] = useState<{ sku: string; synthetic: boolean } | null>(null);
+  const latestAppearance = useRef({ activeColorway, activeTint, foldProgress });
+  latestAppearance.current = { activeColorway, activeTint, foldProgress };
   const [overlayOffset, setOverlayOffset] = useState({ x: 0, y: 0.08 });
   const [overlayTilt, setOverlayTilt] = useState({ yaw: 0, pitch: 0.04, roll: 0 });
 
@@ -285,19 +289,40 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     };
   }, []);
 
-  // Rebuild 3D frame mesh when activeFrame.shape changes
   useEffect(() => {
     const anchor = glassesAnchorRef.current;
     if (!anchor) return;
-    if (glassesRigRef.current) {
-      anchor.remove(glassesRigRef.current.group);
-      glassesRigRef.current.dispose();
+    const controller = new AbortController();
+
+    function install(rig: GlassesRig) {
+      const oldRig = glassesRigRef.current;
+      if (oldRig) {
+        anchor?.remove(oldRig.group);
+        oldRig.dispose();
+      }
+      const appearance = latestAppearance.current;
+      rig.updateAppearance(appearance.activeColorway, appearance.activeTint);
+      rig.setFold(appearance.foldProgress);
+      anchor?.add(rig.group);
+      glassesRigRef.current = rig;
     }
-    const rig = buildGlassesRig(activeFrame.shape, activeColorway, activeTint);
-    rig.setFold(foldProgress);
-    anchor.add(rig.group);
-    glassesRigRef.current = rig;
-  }, [activeFrame.shape]);
+
+    const appearance = latestAppearance.current;
+    setPublishedAsset(null);
+    install(buildGlassesRig(activeFrame.shape, appearance.activeColorway, appearance.activeTint));
+    loadPublishedEyewear(activeFrame, controller.signal).then((asset) => {
+      if (!asset) return;
+      if (controller.signal.aborted) {
+        asset.rig.dispose();
+        return;
+      }
+      install(asset.rig);
+      setPublishedAsset({ sku: activeFrame.sku, synthetic: asset.synthetic });
+    }).catch(() => {
+      // Keep the procedural frame when the asset service, metadata, or GLB is unavailable.
+    });
+    return () => controller.abort();
+  }, [activeFrame]);
 
   useEffect(() => {
     glassesRigRef.current?.updateAppearance(activeColorway, activeTint);
@@ -449,8 +474,13 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
             </h2>
             <p className="section-lead" style={{ color: 'var(--studio-ink-muted)', marginBlockStart: '0.65rem' }}>
               Rotate sculpted 3D frames across 360°, preview on a calibrated face bust, try live on your webcam, or
-              upload a portrait to verify bridge width and temple proportions before ordering.
+              upload a portrait to preview the frame. This visualisation does not measure prescription or wearer PD.
             </p>
+            {publishedAsset?.sku === activeFrame.sku && (
+              <p className="section-lead" role="status">
+                {publishedAsset.synthetic ? 'Synthetic demonstration model' : 'Reviewed frame model'} · Visual try-on
+              </p>
+            )}
           </div>
 
           <div className="flex flex-wrap gap-2">

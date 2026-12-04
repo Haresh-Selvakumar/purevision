@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>{{ job.get_status_display }} · {{ job.progress }} · {{ job.created }} · submitted by {{ job.submitted_by }}</p>
+{% if job.error %}<pre>{{ job.error }}</pre>{% endif %}
+{% if job.product.synthetic %}<p><strong>Synthetic demonstration</strong></p>{% endif %}
+<p>Click an image to read original pixel coordinates. Copy or correct the suggested opening polygons, calibrations and reference points in the product’s Review field, save, then submit again. Check the front, side and angled render and validation report before approving.</p>
+<p><a href="{% url 'asset_staff:asset_server_product_change' job.product_id %}">Edit product inputs</a> · <a href="{% url 'asset_staff:asset_server_generation_changelist' %}">Generation jobs</a></p>
+<ul>{% for name, url in links.items %}<li><a href="{{ url }}">{{ name }}</a></li>{% endfor %}</ul>
+{% for name, url in images.items %}
+<figure>
+  <figcaption>{{ name }} <output aria-live="polite"></output></figcaption>
+  <img class="review-image" src="{{ url }}" alt="{{ name }}" style="width:min(100%,740px);cursor:crosshair">
+</figure>
+{% endfor %}
+{% load static %}
+<script src="{% static 'asset_server/review.js' %}" defer></script>
+{% endblock %}
