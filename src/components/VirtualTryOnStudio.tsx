@@ -310,17 +310,25 @@ export const VirtualTryOnStudio: React.FC<VirtualTryOnStudioProps> = ({
     const appearance = latestAppearance.current;
     setPublishedAsset(null);
     install(buildGlassesRig(activeFrame.shape, appearance.activeColorway, appearance.activeTint));
-    loadPublishedEyewear(activeFrame, controller.signal).then((asset) => {
-      if (!asset) return;
-      if (controller.signal.aborted) {
-        asset.rig.dispose();
-        return;
+    async function loadAsset() {
+      // Skip the request when a replacement effect already cancelled this frame.
+      await Promise.resolve();
+      if (controller.signal.aborted) return;
+      try {
+        const asset = await loadPublishedEyewear(activeFrame, controller.signal);
+        if (!asset) return;
+        if (controller.signal.aborted) {
+          asset.rig.dispose();
+          return;
+        }
+        install(asset.rig);
+        setPublishedAsset({ sku: activeFrame.sku, synthetic: asset.synthetic });
+      } catch {
+        // Keep the procedural frame when the asset service, metadata, or GLB is unavailable.
       }
-      install(asset.rig);
-      setPublishedAsset({ sku: activeFrame.sku, synthetic: asset.synthetic });
-    }).catch(() => {
-      // Keep the procedural frame when the asset service, metadata, or GLB is unavailable.
-    });
+    }
+
+    void loadAsset();
     return () => controller.abort();
   }, [activeFrame]);
 
