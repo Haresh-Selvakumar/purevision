@@ -1,24 +1,24 @@
-# Validation - uploaded baseline, 3 December 2026
+# Validation - 4 December 2026
 
-## Passed in this session
+## Verified
 
-- ZIP path traversal check and source inventory: 28 uploaded files.
-- `npm ci --ignore-scripts --no-audit --no-fund`: installed 77 packages using the supplied lockfile.
-- `npm run build`: TypeScript and Vite production build passed for the original upload and again after preview labels were added.
-- Source audit: catalogue/filter/cart/identity/booking/3D implementation reviewed; limitations recorded in CURRENT_STATUS.md.
-- Preview copy: added global demo notice, explicit local demo checkout confirmation and noindex metadata.
+- Source inventory reviewed at main `3d3dbeb29130d9e811e9161224a515ba91fbdf61` and production feature commit `eaf72d6846966f7276b2863936981c679b05c1a6`.
+- Main dependency install and TypeScript/Vite build passed. JS: 885.90 kB (238.80 kB gzip); CSS: 24.35 kB (6.00 kB gzip).
+- Newer deployed source TypeScript/Vite build passed. JS: 885.98 kB (238.95 kB gzip); CSS: 25.40 kB (6.23 kB gzip). Source-only local materialisation omits binary fonts/media; the local font-resolution warning is not evidence of a production missing file.
+- Main GitHub Actions Build frontend run 6 (`47144990297`) completed successfully. No push workflow run was returned for the deployed feature SHA; Vercel deployment evidence is separate.
+- Vercel deployment `dpl_7HpiMkM3MLWLcN4psxbWzS7VQF2Q` is READY for production with `eaf72d6` metadata. Project is linked to Haresh-Selvakumar/purevision.
+- https://purevision-pearl.vercel.app/ returned HTTP 200, HTTPS/HSTS and noindex metadata. HTML bundle names match the reviewed deployed source build.
+- Source review covers hero controls/fallback/reduced-motion handling, catalogue, cart/local data, simulated auth/bookings and partial 3D implementation.
 
-## Not verified
+## Important limits
 
-- No unit-test script or test suite exists in this upload; previous cart tests do not apply.
-- Runtime browser, WebGL, camera/photo, responsive, keyboard, screen-reader and physical-device tests remain pending. Local Chromium launch failed because its binary is missing; a browser download was blocked with HTTP 403. No visual acceptance is claimed.
-- Production JS bundle is approximately 895 kB before gzip (about 241 kB gzip); code splitting/lazy-loading 3D remains a performance task.
-- Store contacts/hours, product claims/ratings, offers and operational services are not independently verified.
-- No backend, live identity, payment, real order, appointment or courier integration exists to test.
-- Vercel config is present; live deployment/domain/monitoring are not verified merely by importing it.
+- Production feature source and main diverge; see REVIEW_2026-12-04.md. No app-code merge or deployment change was made in this review.
+- Browser binary points to a missing executable. No new visual, camera, physical-device, accessibility or runtime-network acceptance is claimed.
+- Main has Google Fonts references; newer deployed source self-hosts a small Bodoni subset with an OFL notice. Do not mix these version-specific facts.
+- No test script exists; historical tests for the removed storefront do not apply.
+- No real commerce/auth/booking backend exists, so live payment/order/stock/refund tests remain pending.
+- Vercel READY and root HTTP 200 do not validate every asset, user flow, private-data control or business claim.
 
-## Required next verification
+## Next QA
 
-Review desktop and 360/390/768px layouts, 200% zoom, search/no-results, variants, compare/shortlists, prescription modal, local cart/demo completion and storage recovery. Test camera permission denial, no WebGL, photo handling, snapshots, tracking fallback and camera shutdown. Perform supported-device/performance/privacy tests before approving 3D try-on. Use only fictitious customer details.
-
-The old VALIDATION.md described a different implementation; its test results are superseded and must not be treated as passing this code.
+Review 360/390/768px and desktop layouts, 200% zoom, both film looks/playback failures, frame/fit/finish selection, selected-frame handoff, catalogue filters/no-results, modals/tab keyboard semantics, cart/demo state and malformed localStorage. Test camera denial/no WebGL, photo object-URL lifecycle, snapshots, tracker fallback, camera shutdown and device budgets. Use fictitious data only.

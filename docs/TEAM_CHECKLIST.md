@@ -1,6 +1,6 @@
-# Daynera team checklist - v2.0, 3 December 2026
+# Daynera team checklist - v3.0, 4 December 2026
 
-Baseline: user-uploaded daynera-by-pure-vision-main.zip. This replaces the prior frontend.
+Reviewed main 3d3dbeb and production feature source eaf72d6. Source/hosting facts are version-specific. See REVIEW_2026-12-04.md.
 
 ## Status rules
 
@@ -11,7 +11,7 @@ Checked DEVELOPMENT evidence means the stated source/build/import fact was verif
 - [x] **D01** Uploaded baseline extracted; safe paths and 28-file inventory checked.
 - [x] **D02** Previous main preserved on backup/daynera-before-upload-2026-12-03.
 - [x] **D03** Dependency installation completed from supplied lockfile.
-- [x] **D04** TypeScript check and Vite production build passed.
+- [x] **D04** Current main and deployed-source TypeScript/Vite builds passed.
 - [x] **D05** Catalogue search/category/shape filters and sort implementation located.
 - [x] **D06** Wishlist, compare and home-trial shortlist code reviewed.
 - [x] **D07** Lens/prescription and local cart/demo-confirmation code reviewed.
@@ -20,10 +20,15 @@ Checked DEVELOPMENT evidence means the stated source/build/import fact was verif
 - [x] **D10** Optional native face-box detection identified; limitations recorded.
 - [x] **D11** Account, OTP/OAuth and booking simulations identified as local only.
 - [x] **D12** Store/catalogue edit points documented for the new source structure.
-- [x] **D13** Global prototype notice and explicit demo checkout copy added.
+- [x] **D13** Preview notice and local demo checkout boundary remain in source.
 - [x] **D14** README, frontend brief, map, setup, assets and validation rewritten.
 - [x] **D15** CI updated to use the actual build script; obsolete test claims removed.
-- [x] **D16** Launch checklist updated with source-audit progress and pending gates.
+- [x] **D16** Launch checklist refreshed; partial UI is not marked launch-ready.
+- [x] **D17** Film hero, poster fallback and playback/detail controls reviewed.
+- [x] **D18** Deployed typography/card/dialog refinements reviewed separately.
+- [x] **D19** Current main GitHub Actions build run 6 verified successful.
+- [x] **D20** Vercel production READY and public root HTTP 200 verified.
+- [x] **D21** Main/production source mismatch documented for release follow-up.
 
 ## 01. Scope, ownership and decisions
 
@@ -37,7 +42,7 @@ Owner: ___ | Due: ___
 - [ ] **B03 [PARTIAL] Choose commerce architecture.** Approve Shopify theme, custom frontend with managed commerce, or custom backend; document integration boundaries.
   - Current evidence: Vite/Three.js frontend exists; production commerce architecture unchosen.
 - [ ] **B04 [PARTIAL] Approve business account ownership.** Name owners for domain, repository, hosting, payments, shipping and email; record recovery access securely.
-  - Current evidence: GitHub access confirmed; remaining business account ownership unverified.
+  - Current evidence: GitHub/Vercel linkage confirmed; complete ownership/recovery register still pending.
 - [ ] **B05 [PENDING] Approve money and policies.** Agree pricing, discount limits, shipping charges, pickup, returns, refunds, warranty and COD availability.
 - [ ] **B06 [PENDING] Approve responsibilities and budget.** Separate Pure Vision operations from Marrow Tech delivery; approve build, maintenance, 3D asset and service costs.
 - [ ] **B07 [PENDING] Create team task board.** Assign owner, due date, dependency and review evidence to each task ID in this checklist.
@@ -46,7 +51,7 @@ Owner: ___ | Due: ___
   - Current evidence: Store fields supplied in source; owner approval and admin editing pending.
 - [ ] **B10 [PENDING] Agree acceptance and launch authority.** Name business and technical reviewers; document release approval and who can pause checkout or try-on.
 
-Use: each box is clickable in compatible PDF readers or printable. Owner/due fields apply to the workstream. Track task-specific assignees and evidence in your team board. A tick means implemented AND reviewed. This is a scope checklist, not an audit of the current code.
+Use: each box is clickable in compatible PDF readers or printable. Owner/due fields apply to the workstream. Track task-specific assignees and evidence in your team board. A tick means implemented AND reviewed. Status labels reflect the 4 December source/deployment review; unverified launch work stays open.
 
 ## 02. Frontend: complete shopping flow
 
@@ -55,9 +60,9 @@ Lead: frontend developer + designer
 Owner: ___ | Due: ___
 
 - [ ] **F01 [PARTIAL] Approve responsive design system.** Use approved colours, spacing, typography, buttons and states; review mobile, tablet and desktop layouts.
-  - Current evidence: Styling exists; design approval and responsive acceptance pending.
+  - Current evidence: Monochrome film layout on main; deployed typography differs; visual approval pending.
 - [ ] **F02 [PARTIAL] Finish homepage and navigation.** Complete hero, collections, featured items, guides, Pure Vision section, footer, desktop menu and mobile drawer.
-  - Current evidence: Homepage/anchors exist; full page destinations and acceptance pending.
+  - Current evidence: Film hero/details/navigation source reviewed; full destinations and runtime acceptance pending.
 - [ ] **F03 [PARTIAL] Build catalogue and search.** Implement usable filters, sort, results count, pagination/load more, empty states and clear-filter actions.
   - Current evidence: Filter/search/sort code exists; runtime and results QA pending.
 - [ ] **F04 [PARTIAL] Build product detail pages.** Show exact variant, accurate gallery, price, dimensions, materials, verified lens information and included items.
@@ -72,11 +77,11 @@ Owner: ___ | Due: ___
 - [ ] **F09 [PARTIAL] Finish information pages.** Publish fit/lens guides, store location, FAQ, contact, delivery, returns, warranty, privacy and terms.
   - Current evidence: Store/services sections exist; complete approved guides/policies pending.
 - [ ] **F10 [PARTIAL] Implement accessibility.** Check keyboard flow, focus, dialog trapping/restoration, labels, contrast, zoom and accessible status messages.
-  - Current evidence: Some labels/dialogs exist; keyboard, focus and accessibility audit pending.
+  - Current evidence: Playback controls/reduced-motion code exists; tab keyboard patterns and readability need QA.
 - [ ] **F11 [PARTIAL] Handle loading and failures.** Add missing-page, slow-network, unavailable-product, expired-checkout and recoverable service-error states.
   - Current evidence: Camera fallback copy and empty catalogue exist; full recovery pending.
 - [ ] **F12 [PARTIAL] Optimise and review content.** Set image dimensions and responsive sizes; lazy-load below fold; remove placeholders and unverified claims.
-  - Current evidence: Sample catalogue and procedural assets remain; bundle splitting pending.
+  - Current evidence: Film posters/fallback exist; provenance, runtime media QA and 3D splitting pending.
 
 Completion evidence: reviewed desktop/mobile screenshots plus a working end-to-end shopping flow on staging. Customer accounts, wishlists and reviews need separate scope if included.
 
@@ -86,11 +91,9 @@ Lead: backend developer
 
 Owner: ___ | Due: ___
 
-- [ ] **BE01 [PARTIAL] Define schema and migrations.** Model products, variants, inventory, reservations, orders/items, payments/refunds, shipments, customers and audit events.
-  - Current evidence: Frontend types exist; no database schema or backend migrations.
+- [ ] **BE01 [PENDING] Define schema and migrations.** Model products, variants, inventory, reservations, orders/items, payments/refunds, shipments, customers and audit events.
 - [ ] **BE02 [PENDING] Implement catalogue APIs.** Return published products and valid variants; enforce schema validation and consistent error responses.
-- [ ] **BE03 [PARTIAL] Calculate checkout totals.** Read trusted prices; validate coupons and calculate shipping/tax treatment in integer paise. Ignore browser totals.
-  - Current evidence: Client INR calculations exist; no authoritative server totals.
+- [ ] **BE03 [PENDING] Calculate checkout totals.** Read trusted prices; validate coupons and calculate shipping/tax treatment in integer paise. Ignore browser totals.
 - [ ] **BE04 [PENDING] Protect stock atomically.** Reserve stock with expiry; prevent simultaneous overselling; release abandoned reservations and reconcile late payments.
 - [ ] **BE05 [PENDING] Create orders safely.** Use idempotency keys/constraints and store order-time item descriptions, prices, delivery and applicable policy versions.
 - [ ] **BE06 [PENDING] Define state transitions.** Keep payment, order, fulfilment and refund states explicit; reject invalid transitions and record changes.
@@ -99,8 +102,7 @@ Owner: ___ | Due: ___
 - [ ] **BE09 [PENDING] Implement fulfilment integrations.** Connect serviceability, shipment/pickup status, tracking and cancellation without exposing service credentials.
 - [ ] **BE10 [PENDING] Protect customer access.** Check ownership for every order/address action; secure guest tracking through verified or expiring access.
 - [ ] **BE11 [PENDING] Run background tasks.** Retry transactional notifications and integrations; expire reservations; monitor failed jobs with an operational owner.
-- [ ] **BE12 [PARTIAL] Define data lifecycle.** Document retention/deletion, access restrictions and redacted logs; add reconciliation exports and operational reports.
-  - Current evidence: Data persists locally; secure lifecycle and operational reporting absent.
+- [ ] **BE12 [PENDING] Define data lifecycle.** Document retention/deletion, access restrictions and redacted logs; add reconciliation exports and operational reports.
 
 Managed commerce can supply many of these capabilities. Configure and verify them there; build only the integration gaps. Do not create a parallel source of truth for stock or orders.
 
@@ -154,9 +156,9 @@ Owner: ___ | Due: ___
 - [ ] **T09 [PARTIAL] Connect variant selection.** Switch to the matching 3D asset/material for each SKU; preserve selected product/variant when adding to cart.
   - Current evidence: Frame/colour/tint props connect to configurator; real SKU QA pending.
 - [ ] **T10 [PARTIAL] Handle camera and device failures.** Support denied permission, no camera, multiple/no faces, unsupported graphics and tracking loss with useful fallback.
-  - Current evidence: Camera error fallback exists; no complete WebGL/device failure handling.
+  - Current evidence: Camera fallback exists; explicit WebGL construction recovery missing.
 - [ ] **T11 [PARTIAL] Load and clean up responsibly.** Load tracking/3D code on demand; throttle inference; release models, renderer and camera tracks on exit.
-  - Current evidence: Tracks/renderer cleanup code exists; lazy loading and memory QA pending.
+  - Current evidence: Tracks/renderer cleanup exists; photo URLs lack revoke path; eager 3D remains.
 - [ ] **T12 [PARTIAL] Explain preview limitations.** State that appearance is approximate; retain measured size guidance. Do not claim clinical, prescription or exact fit assessment.
   - Current evidence: Manual preview exists; replace exact-fit/AI implication and validate wording.
 
@@ -240,22 +242,22 @@ Lead: DevOps/full-stack developer + growth owner
 Owner: ___ | Due: ___
 
 - [ ] **H01 [PARTIAL] Configure domain and HTTPS.** Set business-owned DNS, canonical www/non-www redirects, certificates, renewal and account recovery.
-  - Current evidence: Vercel host reference exists; domain/TLS/ownership verification pending.
+  - Current evidence: Vercel production HTTPS/HSTS root responds 200; custom domain/renewal register pending.
 - [ ] **H02 [PENDING] Separate environments.** Isolate development, staging and production data/keys; protect staging access and prevent public search indexing.
 - [ ] **H03 [PENDING] Provision required services.** Configure frontend/backend, database, image/3D storage, CDN and jobs; document integration owners.
 - [ ] **H04 [PARTIAL] Configure deployment pipeline.** Run meaningful checks/builds; manage migrations; restrict production access; keep tested deployment rollback.
-  - Current evidence: Build workflow updated; deployment/rollback/migrations unverified.
+  - Current evidence: Main CI and Vercel builds pass; production eaf72d6 differs from main 3d3dbeb; reconcile.
 - [ ] **H05 [PENDING] Configure backups.** Define schedule/retention and recovery objectives; keep off-service recovery options where appropriate; test restore.
 - [ ] **H06 [PENDING] Set operational alerts.** Monitor uptime, application errors, payment/webhook failures, stock discrepancies, email and background jobs.
 - [ ] **H07 [PENDING] Set cost and renewal controls.** Track hosting, storage/3D bandwidth, SDK usage, gateway, shipping and email costs; set spend/quota alerts.
 - [ ] **H08 [PARTIAL] Optimise storefront delivery.** Compress assets, configure cache invalidation, responsive images and code splitting; lazy-load try-on and its models.
-  - Current evidence: Vite build works; eager 3D bundle remains about 895 kB before gzip.
+  - Current evidence: JS about 886 kB / 239 kB gzip plus films; lazy 3D/device budgets pending.
 - [ ] **H09 [PARTIAL] Finish technical SEO.** Set titles, descriptions, canonicals, sitemap, robots and accurate product structured data; remove staging restrictions at launch.
-  - Current evidence: Preview noindex added; production routes/sitemap/SEO remain pending.
+  - Current evidence: Live HTTP response retains preview noindex; production SEO/routes remain pending.
 - [ ] **H10 [PENDING] Configure discovery.** Verify Search Console, social previews and consistent store information; test shared product links and direct routes.
 - [ ] **H11 [PENDING] Configure clean analytics.** Track views, cart, checkout and verified purchases without duplicates; record try-on usage/failures without facial data.
 - [ ] **H12 [PARTIAL] Prepare handover documentation.** Document architecture, environments, release/rollback, integrations, renewal register and secure credential handover.
-  - Current evidence: Project docs updated; full infrastructure and secure handover pending.
+  - Current evidence: Review/status/validation docs current; complete operations handover still pending.
 
 Completion evidence: reproducible staging/production deployment, visible alerts, restore/rollback records and a named maintainer. A successful build alone is not launch approval.
 
