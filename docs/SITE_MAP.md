@@ -1,10 +1,10 @@
 # Current navigation and feature map
 
-Updated 3 December 2026 for the uploaded single-page implementation. The previous `#/shop`, `#/product/...`, `#/stores` and policy routes were removed with the old frontend; do not link to them as current pages.
+Updated 4 December 2026 for the uploaded single-page implementation. The previous `#/shop`, `#/product/...`, `#/stores` and policy routes were removed with the old frontend; do not link to them as current pages.
 
 | Destination | Implementation | Boundary |
 | --- | --- | --- |
-| `#top` | Hero / rotating procedural 3D frame | Illustrative model |
+| `#top` | CampaignHero / two editorial film looks | Film posters, playback and frame/fit/finish controls; newer deployed refinement differs from main |
 | `#collection` | CatalogSection | Search, category/shape filters, price/lightest sorting, colours |
 | `#try-on-studio` | VirtualTryOnStudio | Studio, camera/photo overlays; optional native face-box position detection |
 | `#digital-services` | DigitalServicesHub | Booking, self-selected face finder, trial shortlist, Gold/exchange demonstrations |
@@ -20,3 +20,4 @@ Updated 3 December 2026 for the uploaded single-page implementation. The previou
 ## Required expansion
 
 Add address/delivery checkout, secure order tracking, real product detail/SEO URLs, approved policy/help pages and backend account journeys as separate implementation tasks. A host rewrite to index.html does not itself implement these routes. Confirm business approval before enabling prescription ordering, home visits, home trials, membership or exchange offers.
+

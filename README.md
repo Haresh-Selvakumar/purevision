@@ -15,11 +15,15 @@ npm run dev
 
 `npm run build` checks TypeScript and creates `dist/`. `npm run preview` serves that build locally. This upload has no unit-test script; the old cart tests targeted a removed implementation and no longer establish correctness here. CI runs the current build.
 
+## Latest review - 4 December 2026
+
+Main `3d3dbeb` includes the monochrome film campaign and editorial catalogue. Production currently runs newer feature commit `eaf72d6`, with further typography, card and dialog refinements. Both source builds pass; main CI passes and production is READY/HTTP 200. Reconcile these versions before the next app release. See [review findings](docs/REVIEW_2026-12-04.md). Browser/device acceptance remains pending.
+
 ## Current implementation
 
 React 19, TypeScript, Vite 6, Three.js and Lucide icons; ordinary CSS. Navigation uses in-page anchors, not the previous `#/shop` route system. There is no commerce server, database, payment gateway, verified identity provider or booking integration.
 
-- Homepage and procedural 3D frame presentation.
+- Film-led homepage with two looks, posters, playback controls and frame/fit/finish inspection; procedural 3D remains in the try-on studio.
 - Eight illustrative product models with colourways, catalogue search/category/shape filters and sorting.
 - Wishlist, compare (up to three), home-trial shortlist (up to three), prescription/lens configuration, cart and demo confirmation.
 - 3D studio bust; camera/photo overlay; manual alignment and PD-scale controls; local snapshot export.
@@ -45,4 +49,5 @@ Store edit point: `src/data/storeInfo.ts`. Catalogue/lenses: `src/data/catalog.t
 - [Import and rollback](docs/IMPORT_NOTES.md)
 - [Current frontend brief](Daynera_Frontend_Brief.md)
 
-Work on branches and review changes before merging. Commit the lockfile, not dependencies/build output/secrets. Vercel rewrite configuration is included; hosting settings and any automatic deployment must be verified separately. A web manifest alone does not supply offline caching or prove an installable PWA.
+Work on branches and review changes before merging. Commit the lockfile, not dependencies/build output/secrets. Vercel production deployment and root response were verified on 4 December; release-source alignment and operational controls remain pending. A web manifest alone does not supply offline caching or prove an installable PWA.
+

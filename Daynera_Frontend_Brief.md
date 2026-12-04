@@ -1,6 +1,6 @@
 # Daynera frontend brief - current uploaded baseline
 
-Updated 3 December 2026. Supersedes the earlier homepage-only and hash-routed briefs. The current baseline is the user-supplied `daynera-by-pure-vision-main.zip`, not the previous implementation.
+Updated 4 December 2026 after reviewing main `3d3dbeb` and deployed feature source `eaf72d6`. Supersedes the earlier homepage-only and hash-routed briefs. The current baseline is the user-supplied `daynera-by-pure-vision-main.zip`, not the previous implementation.
 
 ## Direction and scope
 
@@ -31,3 +31,8 @@ Treat supplied reviews, ratings, materials, lens claims, offers, opening hours a
 Use `docs/TEAM_CHECKLIST.md` as the implementation/launch task register. Its statuses separate checked development evidence from partial or pending launch requirements. Run `npm ci` and `npm run build`; record new desktop/mobile, camera, photo, keyboard and device results in `docs/VALIDATION.md`. Old validation does not carry over to this replacement.
 
 No unit-test script is included. Add meaningful integration and commerce tests as those features are implemented. Do not claim a production launch, security audit, measured fit, real payment or store booking from the current frontend.
+
+
+## Review status
+
+Main CI, both source builds and production READY/root HTTP 200 were verified. Browser/device acceptance remains pending. See docs/REVIEW_2026-12-04.md for findings and version-specific evidence. The checklist is v3.0 and retains the original 118 launch task IDs.

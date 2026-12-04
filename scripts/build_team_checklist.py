@@ -23,7 +23,7 @@ pages=[
 ('B08','Review seller and customer obligations','Confirm applicable Indian tax, invoicing, disclosures, grievance and privacy requirements with appropriate advisers.'),
 ('B09','Approve public content','Confirm address, Maps link, contacts, hours and policies. Keep all these editable in one admin settings area.'),
 ('B10','Agree acceptance and launch authority','Name business and technical reviewers; document release approval and who can pause checkout or try-on.'),
-], 'Use: each box is clickable in compatible PDF readers or printable. Owner/due fields apply to the workstream. Track task-specific assignees and evidence in your team board. A tick means implemented AND reviewed. This is a scope checklist, not an audit of the current code.'),
+], 'Use: each box is clickable in compatible PDF readers or printable. Owner/due fields apply to the workstream. Track task-specific assignees and evidence in your team board. A tick means implemented AND reviewed. Status labels reflect the 4 December source/deployment review; unverified launch work stays open.'),
 ('02','Frontend: complete shopping flow','Lead: frontend developer + designer','Deliver the approved Daynera design consistently across mobile and desktop.',[
 ('F01','Approve responsive design system','Use approved colours, spacing, typography, buttons and states; review mobile, tablet and desktop layouts.'),
 ('F02','Finish homepage and navigation','Complete hero, collections, featured items, guides, Pure Vision section, footer, desktop menu and mobile drawer.'),
@@ -166,7 +166,7 @@ audit_done=[
 ('D01','Uploaded baseline extracted; safe paths and 28-file inventory checked.'),
 ('D02','Previous main preserved on backup/daynera-before-upload-2026-12-03.'),
 ('D03','Dependency installation completed from supplied lockfile.'),
-('D04','TypeScript check and Vite production build passed.'),
+('D04','Current main and deployed-source TypeScript/Vite builds passed.'),
 ('D05','Catalogue search/category/shape filters and sort implementation located.'),
 ('D06','Wishlist, compare and home-trial shortlist code reviewed.'),
 ('D07','Lens/prescription and local cart/demo-confirmation code reviewed.'),
@@ -175,30 +175,32 @@ audit_done=[
 ('D10','Optional native face-box detection identified; limitations recorded.'),
 ('D11','Account, OTP/OAuth and booking simulations identified as local only.'),
 ('D12','Store/catalogue edit points documented for the new source structure.'),
-('D13','Global prototype notice and explicit demo checkout copy added.'),
+('D13','Preview notice and local demo checkout boundary remain in source.'),
 ('D14','README, frontend brief, map, setup, assets and validation rewritten.'),
 ('D15','CI updated to use the actual build script; obsolete test claims removed.'),
-('D16','Launch checklist updated with source-audit progress and pending gates.')
+('D16','Launch checklist refreshed; partial UI is not marked launch-ready.'),
+('D17','Film hero, poster fallback and playback/detail controls reviewed.'),
+('D18','Deployed typography/card/dialog refinements reviewed separately.'),
+('D19','Current main GitHub Actions build run 6 verified successful.'),
+('D20','Vercel production READY and public root HTTP 200 verified.'),
+('D21','Main/production source mismatch documented for release follow-up.')
 ]
 partial={
 'B02':'Broader eyewear UI and partial 3D prototype exist; approve actual launch range.',
 'B03':'Vite/Three.js frontend exists; production commerce architecture unchosen.',
-'B04':'GitHub access confirmed; remaining business account ownership unverified.',
+'B04':'GitHub/Vercel linkage confirmed; complete ownership/recovery register still pending.',
 'B09':'Store fields supplied in source; owner approval and admin editing pending.',
-'F01':'Styling exists; design approval and responsive acceptance pending.',
-'F02':'Homepage/anchors exist; full page destinations and acceptance pending.',
+'F01':'Monochrome film layout on main; deployed typography differs; visual approval pending.',
+'F02':'Film hero/details/navigation source reviewed; full destinations and runtime acceptance pending.',
 'F03':'Filter/search/sort code exists; runtime and results QA pending.',
 'F04':'Catalogue/configurator exists; dedicated product routes and real assets pending.',
 'F05':'Colour/tint controls exist; no stock service or sold-out enforcement.',
 'F06':'Local bag exists; validated restore, merging and backend stock/pricing pending.',
 'F08':'Local demo confirmation only; no verified payment or tracking.',
 'F09':'Store/services sections exist; complete approved guides/policies pending.',
-'F10':'Some labels/dialogs exist; keyboard, focus and accessibility audit pending.',
+'F10':'Playback controls/reduced-motion code exists; tab keyboard patterns and readability need QA.',
 'F11':'Camera fallback copy and empty catalogue exist; full recovery pending.',
-'F12':'Sample catalogue and procedural assets remain; bundle splitting pending.',
-'BE01':'Frontend types exist; no database schema or backend migrations.',
-'BE03':'Client INR calculations exist; no authoritative server totals.',
-'BE12':'Data persists locally; secure lifecycle and operational reporting absent.',
+'F12':'Film posters/fallback exist; provenance, runtime media QA and 3D splitting pending.',
 'A01':'Eight illustrative model records; actual master catalogue unapproved.',
 'A02':'Procedural SVG/3D exists; real photos and rights review pending.',
 'A04':'Sample prices/dimensions exist; no stock quantities or inventory service.',
@@ -212,8 +214,8 @@ partial={
 'T07':'Optional FaceDetector position only; landmark pose/rotation unavailable.',
 'T08':'Manual scale/tilt and transparency; calibrated fit/face occlusion pending.',
 'T09':'Frame/colour/tint props connect to configurator; real SKU QA pending.',
-'T10':'Camera error fallback exists; no complete WebGL/device failure handling.',
-'T11':'Tracks/renderer cleanup code exists; lazy loading and memory QA pending.',
+'T10':'Camera fallback exists; explicit WebGL construction recovery missing.',
+'T11':'Tracks/renderer cleanup exists; photo URLs lack revoke path; eager 3D remains.',
 'T12':'Manual preview exists; replace exact-fit/AI implication and validate wording.',
 'TB01':'Local model records exist; no asset/version/calibration publishing manifest.',
 'TB05':'No application upload API found; network/vendor privacy audit pending.',
@@ -223,18 +225,18 @@ partial={
 'P11':'Contact links exist; approval and staffed support process pending.',
 'S06':'Environment files ignored; secret handling/security scan still pending.',
 'S08':'Profiles/prescriptions/bookings/cart persist locally; redesign before launch.',
-'H01':'Vercel host reference exists; domain/TLS/ownership verification pending.',
-'H04':'Build workflow updated; deployment/rollback/migrations unverified.',
-'H08':'Vite build works; eager 3D bundle remains about 895 kB before gzip.',
-'H09':'Preview noindex added; production routes/sitemap/SEO remain pending.',
-'H12':'Project docs updated; full infrastructure and secure handover pending.',
+'H01':'Vercel production HTTPS/HSTS root responds 200; custom domain/renewal register pending.',
+'H04':'Main CI and Vercel builds pass; production eaf72d6 differs from main 3d3dbeb; reconcile.',
+'H08':'JS about 886 kB / 239 kB gzip plus films; lazy 3D/device budgets pending.',
+'H09':'Live HTTP response retains preview noindex; production SEO/routes remain pending.',
+'H12':'Review/status/validation docs current; complete operations handover still pending.',
 'L07':'Demo notice added; sample claims/content still need replacement.',
 'L12':'Scope recorded; business approval for deferrals remains required.'
 }
 # Preserve the original 118 launch IDs. A partial prototype never earns a launch tick.
 pages[0][4][1]=('B02','Confirm launch scope','Approve real launch categories from the broader eyewear prototype. Include 3D virtual try-on for approved SKUs and agree supported devices.')
 pages[-1][4][-1]=('L12','Record deferred scope explicitly','Record which account, review, loyalty and prescription capabilities are production scope. 3D try-on is included; any deferral needs approval.')
-md=['# Daynera team checklist - v2.0, 3 December 2026','','Baseline: user-uploaded daynera-by-pure-vision-main.zip. This replaces the prior frontend.','','## Status rules','','Checked DEVELOPMENT evidence means the stated source/build/import fact was verified. It does not mean browser/device acceptance or production readiness. PARTIAL means code/config exists but the full launch task is incomplete. PENDING means unimplemented or no completion evidence. No launch task is checked from UI presence alone.','','## Verified development evidence','']
+md=['# Daynera team checklist - v3.0, 4 December 2026','','Reviewed main 3d3dbeb and production feature source eaf72d6. Source/hosting facts are version-specific. See REVIEW_2026-12-04.md.','','## Status rules','','Checked DEVELOPMENT evidence means the stated source/build/import fact was verified. It does not mean browser/device acceptance or production readiness. PARTIAL means code/config exists but the full launch task is incomplete. PENDING means unimplemented or no completion evidence. No launch task is checked from UI presence alone.','','## Verified development evidence','']
 for tid,txt in audit_done:md.append(f'- [x] **{tid}** {txt}')
 for num,title,lead,subtitle,tasks,note in pages:
     md+=['',f'## {num}. {title}', '', lead, '', 'Owner: ___ | Due: ___', '']
@@ -250,14 +252,14 @@ def audit_header(title,sub):
     c.setFillColor(white);c.setFont('Helvetica-Bold',19);c.drawString(36,791,title)
     c.setFont('Helvetica',9);c.drawString(36,770,sub)
 
-audit_header('Daynera | current team checklist','Uploaded baseline audit - 03 December 2026 - v2.0')
+audit_header('Daynera | current team checklist','Code + deployment review - 04 December 2026 - v3.0')
 y=726
 y-=para(c,'<b>Completed development evidence</b><br/>These checks confirm source/build/import facts only. They do not certify runtime behaviour, device compatibility, stock accuracy or live commerce.',36,y,523)+15
 for tid,txt in audit_done:
     expected.append(tid)
     c.acroForm.checkbox(name=tid,tooltip=txt,x=37,y=y-12,size=11,borderWidth=.8,borderColor=GREEN,fillColor=white,textColor=GREEN,buttonStyle='check',checked=True,forceBorder=True)
     h=para(c,f'<b>{tid}</b>  {escape(txt)}',61,y,494)
-    y-=max(27,h+10)
+    y-=max(22,h+7)
 y-=10
 para(c,'<b>How to read the remaining checklist</b><br/>PARTIAL = some source/config exists, but the full task is incomplete.<br/>PENDING = unimplemented or no completion evidence.<br/>Original 118 launch IDs are retained. Their boxes remain open until the full requirement is implemented and reviewed. Record owners, due dates and evidence in the team board.',36,y,523,small)
 c.setFont('Helvetica',8);c.setFillColor(MUTED);c.drawString(36,25,'Daynera / source audit, not production sign-off');c.drawRightString(559,25,'1 / 13');c.showPage()
@@ -265,13 +267,13 @@ c.setFont('Helvetica',8);c.setFillColor(MUTED);c.drawString(36,25,'Daynera / sou
 audit_header('What is built, what remains','Use this review to assign frontend, backend and 3D work accurately.')
 y=725
 for heading,txt in [
-('Frontend prototype','Homepage, section navigation, catalogue filters/sort, colourways, compare, wishlist, lens configuration and local bag are implemented in source. Dedicated product/policy routes, delivery checkout and browser/accessibility acceptance remain pending.'),
+('Frontend progress','Monochrome film hero, posters/playback/detail controls and catalogue refresh are on main. Production adds newer typography/card/dialog refinements. Full product/policy routes, checkout and browser/device acceptance remain pending.'),
 ('Backend, identity and orders','No server/database/payment integration. OTP is generated/displayed in the client; password and Google/Apple screens simulate sign-in. Checkout creates a random local ID, not an order. Replace these before production.'),
 ('3D virtual try-on - PARTIAL','Three.js head/frame studio, camera/photo overlay, manual position/tilt/scale, tint and snapshots exist. Optional native FaceDetector adjusts face-box position. Stable cross-browser landmark tracking, head pose, measured SKU assets and validated fit are not complete.'),
 ('Personal data and retail operations','Profile, prescription, bookings and full cart objects persist in localStorage. Use fictitious data only. Real booking capacity, home-trial fulfilment, prescriptions, discounts and stock need secure backend workflows and shop approval.'),
-('Content and hosting','Store details, reviews, specifications and offers are supplied sample/unverified content. Vercel rewrites and a manifest exist; deployment/domain/monitoring are not proven. Opening status currently uses the visitor timezone.'),
-('Validation limits','npm ci and production build passed. Runtime browser/WebGL/device tests were blocked by an unavailable browser binary and HTTP 403 download. These checks remain open. Previous frontend test results do not apply.'),
-('Import and rollback','Target: Haresh-Selvakumar/purevision. Previous main: 8270459. Backup: backup/daynera-before-upload-2026-12-03. Uploaded source replaces old components/tests/assets; project documents and CI now match the upload.'),
+('Hosting verified; release alignment pending','Vercel production is READY and public HTTPS root returns 200. It runs feature commit eaf72d6 while main is 3d3dbeb. Reconcile versions before another app release. Store data/claims remain unverified; store status uses visitor time.'),
+('Build and validation limits','Current main CI and both source builds pass. Main/deployed JS is about 886 kB before gzip. Local deployed-source font warning reflects omitted binary assets. No current browser/WebGL/device acceptance is claimed: browser executable is unavailable.'),
+('Immediate priorities','Align production source with main (H04); replace simulated identity/checkout/bookings; remove sensitive browser persistence (S08); complete calibrated face pose tracking (T07) and photo/WebGL cleanup (T10/T11). See REVIEW_2026-12-04.md.'),
 ]:
     h=para(c,f'<b>{heading}</b><br/>{escape(txt)}',36,y,523);y-=h+18
 c.setFont('Helvetica',8);c.setFillColor(MUTED);c.drawString(36,25,'Detailed evidence: docs/CURRENT_STATUS.md and docs/VALIDATION.md');c.drawRightString(559,25,'2 / 13');c.showPage()
@@ -286,7 +288,7 @@ for idx,(num,title,lead,subtitle,tasks,note) in enumerate(pages):
     c.setFillColor(HexColor('#BDE8D7'));c.setFont('Helvetica-Bold',9);c.drawString(36,814,'DAYNERA  /  TEAM IMPLEMENTATION CHECKLIST')
     c.setFillColor(white);c.setFont('Helvetica-Bold',17);c.drawString(36,785,f'{num}  {title}')
     c.setFillColor(MUTED);c.setFont('Helvetica',8.5);c.drawString(36,733,lead)
-    c.setFont('Helvetica',8);c.drawRightString(559,733,'03 DEC 2026  |  v2.0 - SOURCE AUDIT')
+    c.setFont('Helvetica',8);c.drawRightString(559,733,'04 DEC 2026  |  v3.0 - CODE REVIEW')
     para(c,subtitle,36,715,523,small)
     c.setFont('Helvetica-Bold',8);c.setFillColor(INK);c.drawString(36,680,'OWNER');c.drawString(317,680,'DUE')
     for name,x,w in [('owner',77,222),('due',341,92)]:
@@ -317,7 +319,7 @@ c.setFillColor(GREEN);c.rect(0,753,596,89,fill=1,stroke=0)
 c.setFillColor(white);c.setFont('Helvetica-Bold',19);c.drawString(36,789,'References and review record')
 y=723
 for title,txt,url in [
-('Project basis','Daynera frontend brief and the team checklist agreed in this conversation; expanded here into production workstreams with 3D virtual try-on included.',''),
+('Project basis','Reviewed GitHub main 3d3dbeb and deployed feature source eaf72d6 on 4 December 2026. Production READY/root HTTP 200 verified. Full findings: docs/REVIEW_2026-12-04.md. Original 118 launch IDs retained.',''),
 ('Face tracking','Google Face Landmarker: landmarks and facial transformation matrices can support attaching face effects. Tracking does not itself provide an accurate eyewear model or validated fit measurement.','https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker'),
 ('Camera access','MDN getUserMedia: camera access requires browser permission and a secure context. Verify iframe permissions if the feature is embedded.','https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia'),
 ('Payments','Razorpay Standard Checkout guidance: verify signatures and authoritative payment/order state; handle missed callbacks through server-side notifications or queries.','https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/'),
@@ -330,7 +332,7 @@ for title,txt,url in [
     else:y-=13
 y-=10
 para(c,'<b>Review record</b><br/>Release/version: _____________________<br/>Task evidence / issue board: __________________________________________<br/>Open blockers: ____________________________________________________<br/>Approved exceptions and owners: ______________________________________',36,y,523)
-c.setFillColor(MUTED);c.setFont('Helvetica',8);c.drawString(36,25,'References checked 03 DEC 2026. Technology choices remain subject to proof of concept.')
+c.setFillColor(MUTED);c.setFont('Helvetica',8);c.drawString(36,25,'Reference links retained from v2. Code/deployment review: 04 DEC 2026.')
 c.drawRightString(559,25,f'{len(pages)+3} / {len(pages)+3}')
 c.showPage();c.save()
 reader=PdfReader(OUT);fields=reader.get_fields()
@@ -353,3 +355,4 @@ for i,im in enumerate(thumbs):
 sheet.save(ROOT/'tmp/pdfs/contact-sheet.png')
 print(f'Validated: {len(reader.pages)} pages, {len(expected)-20} task/evidence checkboxes, 20 owner/due fields; {OUT.stat().st_size} bytes')
 print(str(OUT))
+

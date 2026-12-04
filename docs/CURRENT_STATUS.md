@@ -1,11 +1,11 @@
-# Source audit - 3 December 2026
+# Current status - reviewed 4 December 2026
 
-This is a code/build review of the uploaded baseline, not production acceptance or a security certification. Browser results are recorded separately in VALIDATION.md.
+Reviewed main `3d3dbeb` and deployed feature source `eaf72d6`. See [review findings](REVIEW_2026-12-04.md) and [validation](VALIDATION.md). This is not production acceptance or a security certification.
 
 | Area | Current evidence | Status / remaining work |
 | --- | --- | --- |
 | Toolchain | React 19, TS, Vite, Three.js, Lucide; lockfile present | Build verified; runtime/CI results must be recorded |
-| Frontend | App and catalogue/services/store components | Implemented prototype; responsive/accessibility acceptance remains separate |
+| Frontend | Film hero, poster/playback/detail controls; editorial catalogue/services/store sections | Implemented prototype; newer deployed styling is not in main; runtime acceptance pending |
 | Products | Eight hardcoded model records and colourways | No live stock or approved specs/photos |
 | Cart | Full objects in localStorage; timestamp identity; frontend INR pricing | No server pricing/reservations; identical configurations are not merged; quantity/stock and storage validation needed |
 | Checkout | Random `DYN-` ID; client state; clears bag | Demo only; no delivery checkout/payment/order database |
@@ -17,8 +17,12 @@ This is a code/build review of the uploaded baseline, not production acceptance 
 | Camera/photo | Browser video/photo background and local snapshot | Manual alignment; optional FaceDetector face-box position tracking only |
 | Production try-on | No landmark pose SDK, GLB manifest or asset admin | Partial prototype; cross-device pose/scale/occlusion, measured SKU calibration and privacy tests pending |
 | Store | Hardcoded contacts/address/hours in storeInfo.ts | Owner confirmation needed; open status uses visitor timezone |
-| Hosting | Vercel rewrites + manifest | Config only; deployment and domain not verified by presence of files |
-| Privacy | No application fetch integration found; Google Fonts requested externally | Not a completed network/privacy audit; local persistence must be redesigned |
+| Hosting | Vercel production READY; public root HTTP 200; main CI success | Deployment verified; branch/source alignment, full operations and custom domain pending |
+| Privacy | Main requests Google Fonts; deployed source replaces them with a local Bodoni font and OFL notice | Version-dependent; network audit and sensitive-data lifecycle still pending |
+
+## Immediate release action
+
+Production runs `eaf72d6` from `feature/editorial-film`, while main is `3d3dbeb`. Reconcile via review before the next app release; a deployment success is not proof that main contains the visible refinements.
 
 ## Launch blockers
 
@@ -32,3 +36,4 @@ This is a code/build review of the uploaded baseline, not production acceptance 
 ## Import adjustments
 
 The uploaded feature code is retained. A global preview notice, explicit demo checkout copy and `noindex` metadata distinguish review from live commerce. Existing docs and build workflow are replaced to match this baseline. No backend or live service was added during import.
+
